@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Vela HRV — Informativa sulla privacy</title>
-<meta name="description" content="Vela non raccoglie, trasmette né conserva alcun dato personale su server esterni. Tutto resta sul tuo dispositivo e nel tuo iCloud privato.">
+<meta name="description" content="Vela non ha server e non raccoglie alcun dato personale. I dati sanitari che legge restano sul tuo Apple Watch, e nel tuo iCloud privato vanno solo i risultati che calcola.">
 <link rel="canonical" href="https://velahrv.com/it/privacy/">
 <link rel="alternate" hreflang="es" href="https://velahrv.com/es/privacy/">
 <link rel="alternate" hreflang="en" href="https://velahrv.com/privacy/">
@@ -23,7 +23,7 @@
 <meta property="og:site_name" content="Vela HRV">
 <meta property="og:url" content="https://velahrv.com/it/privacy/">
 <meta property="og:title" content="Vela HRV — Informativa sulla privacy">
-<meta property="og:description" content="Vela non raccoglie, trasmette né conserva alcun dato personale su server esterni. Tutto resta sul tuo dispositivo e nel tuo iCloud privato.">
+<meta property="og:description" content="Vela non ha server e non raccoglie alcun dato personale. I dati sanitari che legge restano sul tuo Apple Watch, e nel tuo iCloud privato vanno solo i risultati che calcola.">
 <meta property="og:image" content="https://velahrv.com/assets/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -41,7 +41,7 @@
 <meta property="og:locale:alternate" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Vela HRV — Informativa sulla privacy">
-<meta name="twitter:description" content="Vela non raccoglie, trasmette né conserva alcun dato personale su server esterni. Tutto resta sul tuo dispositivo e nel tuo iCloud privato.">
+<meta name="twitter:description" content="Vela non ha server e non raccoglie alcun dato personale. I dati sanitari che legge restano sul tuo Apple Watch, e nel tuo iCloud privato vanno solo i risultati che calcola.">
 <meta name="twitter:image" content="https://velahrv.com/assets/og-image.png">
   <link rel="icon" href="/assets/icon-1024.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -214,11 +214,11 @@
     <header>
       <a class="back-link" href="/it/support/">← Torna al supporto</a>
       <h1 class="page-title">Informativa sulla privacy</h1>
-      <p class="page-meta">Ultimo aggiornamento: novembre 2026</p>
+      <p class="page-meta">Ultimo aggiornamento: dicembre 2026</p>
     </header>
 
     <div class="highlight-card fade-in">
-      <p>Vela non raccoglie, trasmette né conserva alcun dato personale su server esterni. Tutto resta sul tuo dispositivo e nel tuo iCloud privato.</p>
+      <p>Vela non ha server e non raccoglie alcun dato personale. I dati sanitari che legge restano sul tuo Apple Watch, e nel tuo iCloud privato vanno solo i risultati che calcola.</p>
     </div>
 
     <div class="divider"></div>
@@ -226,25 +226,37 @@
     <div class="fade-in">
       <section>
         <h2>Quali dati usa Vela</h2>
-        <p>Vela legge dati da Apple HealthKit, in sola lettura: la variabilità della frequenza cardiaca (HRV) per calcolare il tuo punteggio di stress personale, e il sonno, i passi, l'energia attiva, gli allenamenti, la frequenza cardiaca e la frequenza cardiaca a riposo per calcolare la tua Batteria — quanto la ricarica il sonno e cosa la consuma durante il giorno. Questi dati vengono già raccolti automaticamente dal tuo Apple Watch. Vela non scrive mai in HealthKit.</p><p>Vela conserva anche le misurazioni che calcola — lo storico del tuo punteggio di stress, la tua baseline HRV personale, i campioni HRV grezzi usati per calcolarla e i livelli della tua Batteria.</p>
+        <p>Vela legge dati da Apple HealthKit, in sola lettura: la variabilità della frequenza cardiaca (HRV) per calcolare il tuo punteggio di stress personale e l'andamento della tua HRV, e il sonno, i passi, l'energia attiva, gli allenamenti, la frequenza cardiaca e la frequenza cardiaca a riposo per calcolare la tua Batteria — quanto la ricarica il sonno e cosa la consuma durante il giorno. Questi dati vengono già raccolti automaticamente dal tuo Apple Watch. Vela non scrive mai in HealthKit.</p>
       </section>
     </div>
     <div class="fade-in">
       <section>
-        <h2>Dove vivono i tuoi dati</h2>
-        <p>Tutti i dati sono conservati localmente sul tuo Apple Watch e sincronizzati in modo privato tramite il tuo account iCloud con il framework CloudKit di Apple. Vela non ha server. Nessun dato passa mai per sistemi di proprietà di Vela.</p><p>Solo tu puoi accedere ai tuoi dati. Né noi, né terze parti.</p>
+        <h2>Cosa conserva Vela, e dove</h2>
+        <p>Solo sul tuo Apple Watch: una copia dei tuoi campioni HRV degli ultimi 15 giorni e la media di ogni giorno degli ultimi 120, con cui Vela calcola la tua baseline personale e l'andamento della tua HRV, oltre a quella baseline. Niente di tutto questo viene sincronizzato, e la copia dei campioni è esclusa dai backup. L'orologio conserva anche il tuo punteggio e la Batteria del giorno per le complicazioni del quadrante.</p><p>Nel tuo iCloud privato, perché tu li veda anche sugli altri tuoi orologi: i risultati che calcola Vela, cioè lo storico del tuo punteggio di stress (con l'ora e l'affidabilità di ogni misurazione), i livelli della tua Batteria e le tue analisi settimanali. Nessun dato di HealthKit. La sincronizzazione usa CloudKit di Apple, nel database privato del tuo account.</p><p>Vela non ha server: nessun dato passa per sistemi di proprietà di Vela. Solo tu puoi accedere ai tuoi dati. Né noi, né terze parti.</p>
+      </section>
+    </div>
+    <div class="fade-in">
+      <section>
+        <h2>Per quanto tempo vengono conservati</h2>
+        <p>I campioni HRV dell'orologio vengono eliminati dopo 15 giorni, e le medie giornaliere dopo 120. Il tuo storico dello stress si cancella da solo dopo un anno. I livelli della Batteria e le analisi settimanali restano finché non li elimini.</p>
+      </section>
+    </div>
+    <div class="fade-in">
+      <section>
+        <h2>Come eliminare i tuoi dati</h2>
+        <p>Dall'app, in Impostazioni → Elimina i miei dati: elimina lo storico dello stress e della Batteria e le analisi settimanali da questo orologio, da iCloud e dagli altri tuoi orologi, insieme alla copia dei tuoi campioni HRV e alla tua baseline. I tuoi dati nell'app Salute non vengono toccati. Dopo, Vela smette di calcolare finché non tocchi «Ricomincia».</p><p>Dall'iPhone, nelle impostazioni del tuo account iCloud, alla voce archiviazione: Vela compare come «watchkitapp», e da lì puoi eliminare ciò che conserva in iCloud.</p><p>Se disinstalli Vela, ciò che conserva sull'orologio viene eliminato con l'app, ma ciò che è in iCloud resta finché non lo elimini in uno di questi due modi.</p><p>Puoi revocare in qualsiasi momento l'accesso di Vela ai tuoi dati di Salute dalle impostazioni della privacy di Salute dell'iPhone o dell'orologio.</p>
       </section>
     </div>
     <div class="fade-in">
       <section>
         <h2>Terze parti</h2>
-        <p>Vela non condivide alcun dato con terze parti. Non usiamo servizi di analisi, SDK pubblicitari né strumenti di tracciamento esterni.</p>
+        <p>Vela non condivide alcun dato con terze parti. Non usiamo servizi di analisi, SDK pubblicitari né strumenti di tracciamento esterni.</p><p>Se sul tuo iPhone hai accettato di condividere i dati di analisi con gli sviluppatori di app, Apple può inviarci rapporti sugli arresti anomali e statistiche di utilizzo anonimi. Li gestisce Apple e non includono i tuoi dati sanitari.</p>
       </section>
     </div>
     <div class="fade-in">
       <section>
         <h2>Dati sanitari</h2>
-        <p>Vela accede ai dati sanitari esclusivamente per offrire la sua funzionalità principale — misurare e monitorare il tuo livello di stress e la tua Batteria. I dati sanitari non vengono mai usati per pubblicità né venduti a nessuno.</p>
+        <p>Vela usa i dati sanitari esclusivamente per le sue funzioni: il tuo livello di stress, l'andamento della tua HRV e la tua Batteria. Non vengono mai usati per pubblicità, né venduti né condivisi con nessuno. Vela è un'app di benessere, non un dispositivo medico.</p>
       </section>
     </div>
     <div class="fade-in">
@@ -262,7 +274,7 @@
     <div class="fade-in">
       <section>
         <h2>Modifiche a questa informativa</h2>
-        <p>Se questa informativa sulla privacy cambia, la versione aggiornata sarà pubblicata a questo URL con una nuova data. L'uso continuato dell'app dopo le modifiche costituisce accettazione dell'informativa aggiornata.</p>
+        <p>Se questa informativa sulla privacy cambia, pubblicheremo la versione aggiornata a questo URL, con la sua data.</p>
       </section>
     </div>
     <div class="fade-in">
