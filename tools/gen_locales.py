@@ -121,363 +121,7 @@ def app_json_ld(code: str, t: dict) -> str:
     }
     return f'<script type="application/ld+json">{json.dumps(data, ensure_ascii=False)}</script>'
 
-LANG_ROW_CSS = """    .lang-row { margin-top: 1rem; }
-    .lang-row a, .lang-row span {
-      color: var(--text-tertiary);
-      text-decoration: none;
-      font-size: 0.78rem;
-      letter-spacing: 0.06em;
-    }
-    .lang-row a:hover { color: var(--primary-bright); }
-    .lang-row span { color: var(--primary-bright); }
-"""
-
-REDUCED_MOTION_CSS = """    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      .fade-in, .hero-icon { animation: none; opacity: 1; transform: none; }
-    }
-"""
-
 # ---------------------------------------------------------------- templates
-
-HERO_SVG = """<svg class="hero-icon" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-        <circle cx="40" cy="40" r="30" stroke="#4A9EFF" stroke-width="1.2" opacity="0.5" filter="url(#glow)"/>
-        <circle cx="40" cy="40" r="30" stroke="#8ECFFF" stroke-width="0.6" opacity="0.3"/>
-        <path d="M8 40 C14 40 16 32 22 32 C28 32 30 48 36 48 C42 48 44 28 50 28 C56 28 58 44 64 44 C68 44 70 40 72 40"
-              stroke="white" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.9"/>
-        <circle cx="40" cy="38" r="2" fill="white" opacity="0.9"/>
-        <defs>
-          <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
-            <feGaussianBlur stdDeviation="3" result="blur"/>
-            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-          </filter>
-        </defs>
-      </svg>"""
-
-SUPPORT_CSS = """    :root {
-      --bg: #0A1628;
-      --bg-deep: #060D1A;
-      --primary: #4A9EFF;
-      --primary-bright: #8ECFFF;
-      --text: #FFFFFF;
-      --text-secondary: rgba(255,255,255,0.6);
-      --text-tertiary: rgba(255,255,255,0.35);
-      --surface: rgba(255,255,255,0.06);
-      --border: rgba(255,255,255,0.08);
-    }
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: 'DM Sans', sans-serif;
-      font-weight: 300;
-      min-height: 100vh;
-      overflow-x: hidden;
-    }
-    body::before {
-      content: '';
-      position: fixed;
-      top: -200px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 800px;
-      height: 800px;
-      background: radial-gradient(ellipse, rgba(74,158,255,0.08) 0%, transparent 70%);
-      pointer-events: none;
-      z-index: 0;
-    }
-    .hero-icon {
-      width: 80px;
-      height: 80px;
-      margin: 0 auto 2rem;
-      animation: pulse 4s ease-in-out infinite;
-    }
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.85; transform: scale(0.97); }
-    }
-    .container {
-      max-width: 640px;
-      margin: 0 auto;
-      padding: 0 1.5rem;
-      position: relative;
-      z-index: 1;
-    }
-    header {
-      padding: 5rem 0 4rem;
-      text-align: center;
-    }
-    .back-link {
-      display: inline-block;
-      color: var(--primary-bright);
-      text-decoration: none;
-      font-size: 0.85rem;
-      font-weight: 400;
-      letter-spacing: 0.04em;
-      margin-bottom: 2.5rem;
-      opacity: 0.7;
-      transition: opacity 0.2s;
-    }
-    .back-link:hover { opacity: 1; }
-    .app-name {
-      font-family: 'DM Serif Display', serif;
-      font-size: clamp(2.2rem, 6vw, 3rem);
-      font-weight: 400;
-      letter-spacing: -0.02em;
-      color: var(--text);
-      margin-bottom: 0.5rem;
-    }
-    .app-tagline {
-      font-size: 0.95rem;
-      color: var(--text-secondary);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      font-weight: 400;
-    }
-    .divider {
-      width: 40px;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, var(--primary), transparent);
-      margin: 3rem auto;
-    }
-    section { margin-bottom: 3rem; }
-    h2 {
-      font-family: 'DM Serif Display', serif;
-      font-size: 1.4rem;
-      font-weight: 400;
-      color: var(--text);
-      margin-bottom: 1rem;
-      letter-spacing: -0.01em;
-    }
-    p {
-      font-size: 0.95rem;
-      line-height: 1.75;
-      color: var(--text-secondary);
-    }
-    p + p { margin-top: 0.75rem; }
-    .faq-item {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.25rem 1.5rem;
-      margin-bottom: 0.75rem;
-      transition: border-color 0.2s;
-    }
-    .faq-item:hover { border-color: rgba(74,158,255,0.2); }
-    .faq-item h3 {
-      font-size: 0.9rem;
-      font-weight: 500;
-      color: var(--text);
-      margin-bottom: 0.5rem;
-      letter-spacing: 0.01em;
-    }
-    .faq-item p { font-size: 0.88rem; line-height: 1.65; }
-    .faq-item a { color: var(--primary-bright); text-decoration: none; border-bottom: 1px solid rgba(142,207,255,0.3); }
-    .faq-item:target { border-color: rgba(74,158,255,0.45); }
-    .contact-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 2rem;
-      text-align: center;
-    }
-    .contact-card p { margin-bottom: 1.25rem; }
-    .contact-link {
-      display: inline-block;
-      color: var(--primary-bright);
-      text-decoration: none;
-      font-size: 0.95rem;
-      font-weight: 500;
-      border-bottom: 1px solid rgba(142,207,255,0.3);
-      padding-bottom: 2px;
-      transition: border-color 0.2s, color 0.2s;
-    }
-    .contact-link:hover { color: #fff; border-color: rgba(255,255,255,0.4); }
-    footer {
-      padding: 3rem 0 4rem;
-      text-align: center;
-      border-top: 1px solid var(--border);
-    }
-    footer p { font-size: 0.8rem; color: var(--text-tertiary); }
-    footer p a { color: inherit; text-decoration: none; }
-    footer p a:hover { color: var(--primary-bright); }
-""" + LANG_ROW_CSS + """    .fade-in {
-      opacity: 0;
-      transform: translateY(16px);
-      animation: fadeUp 0.6s ease forwards;
-    }
-    .fade-in:nth-child(1) { animation-delay: 0.1s; }
-    .fade-in:nth-child(2) { animation-delay: 0.2s; }
-    .fade-in:nth-child(3) { animation-delay: 0.3s; }
-    .fade-in:nth-child(4) { animation-delay: 0.4s; }
-    @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
-""" + REDUCED_MOTION_CSS
-
-SUB_CSS = """    :root {
-      --bg: #0A1628;
-      --bg-deep: #060D1A;
-      --primary: #4A9EFF;
-      --primary-bright: #8ECFFF;
-      --text: #FFFFFF;
-      --text-secondary: rgba(255,255,255,0.6);
-      --text-tertiary: rgba(255,255,255,0.35);
-      --surface: rgba(255,255,255,0.06);
-      --border: rgba(255,255,255,0.08);
-    }
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: 'DM Sans', sans-serif;
-      font-weight: 300;
-      min-height: 100vh;
-      overflow-x: hidden;
-    }
-    body::before {
-      content: '';
-      position: fixed;
-      top: -200px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 800px;
-      height: 800px;
-      background: radial-gradient(ellipse, rgba(74,158,255,0.08) 0%, transparent 70%);
-      pointer-events: none;
-      z-index: 0;
-    }
-    .container {
-      max-width: 640px;
-      margin: 0 auto;
-      padding: 0 1.5rem;
-      position: relative;
-      z-index: 1;
-    }
-    header {
-      padding: 5rem 0 3rem;
-      text-align: center;
-    }
-    .back-link {
-      display: inline-block;
-      color: var(--primary-bright);
-      text-decoration: none;
-      font-size: 0.85rem;
-      font-weight: 400;
-      letter-spacing: 0.04em;
-      margin-bottom: 2.5rem;
-      opacity: 0.7;
-      transition: opacity 0.2s;
-    }
-    .back-link:hover { opacity: 1; }
-    .page-title {
-      font-family: 'DM Serif Display', serif;
-      font-size: clamp(2rem, 6vw, 2.8rem);
-      font-weight: 400;
-      letter-spacing: -0.02em;
-      color: var(--text);
-      margin-bottom: 0.5rem;
-    }
-    .page-meta {
-      font-size: 0.85rem;
-      color: var(--text-tertiary);
-      letter-spacing: 0.04em;
-    }
-    .divider {
-      width: 40px;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, var(--primary), transparent);
-      margin: 3rem auto;
-    }
-    section { margin-bottom: 2.5rem; }
-    h2 {
-      font-family: 'DM Serif Display', serif;
-      font-size: 1.3rem;
-      font-weight: 400;
-      color: var(--text);
-      margin-bottom: 0.85rem;
-      letter-spacing: -0.01em;
-    }
-    p {
-      font-size: 0.93rem;
-      line-height: 1.75;
-      color: var(--text-secondary);
-    }
-    p + p { margin-top: 0.75rem; }
-    ul {
-      list-style: none;
-      margin-top: 0.75rem;
-    }
-    li {
-      font-size: 0.93rem;
-      line-height: 1.75;
-      color: var(--text-secondary);
-      padding-left: 1.4rem;
-      position: relative;
-      margin-bottom: 0.6rem;
-    }
-    li::before {
-      content: '·';
-      position: absolute;
-      left: 0.4rem;
-      color: var(--primary-bright);
-    }
-    li strong { color: var(--text); font-weight: 500; }
-    .highlight-card {
-      background: var(--surface);
-      border: 1px solid rgba(74,158,255,0.15);
-      border-radius: 12px;
-      padding: 1.25rem 1.5rem;
-      margin: 1.5rem 0;
-    }
-    .highlight-card p {
-      font-size: 0.9rem;
-      color: var(--primary-bright);
-    }
-    .contact-link {
-      color: var(--primary-bright);
-      text-decoration: none;
-      border-bottom: 1px solid rgba(142,207,255,0.3);
-      padding-bottom: 2px;
-      transition: border-color 0.2s, color 0.2s;
-    }
-    .contact-link:hover { color: #fff; border-color: rgba(255,255,255,0.4); }
-    footer {
-      padding: 3rem 0 4rem;
-      text-align: center;
-      border-top: 1px solid var(--border);
-    }
-    footer p { font-size: 0.8rem; color: var(--text-tertiary); }
-    footer p a { color: inherit; text-decoration: none; }
-    footer p a:hover { color: var(--primary-bright); }
-""" + LANG_ROW_CSS + """    .fade-in {
-      opacity: 0;
-      transform: translateY(16px);
-      animation: fadeUp 0.6s ease forwards;
-    }
-    .fade-in:nth-child(1) { animation-delay: 0.05s; }
-    .fade-in:nth-child(2) { animation-delay: 0.15s; }
-    .fade-in:nth-child(3) { animation-delay: 0.25s; }
-    .fade-in:nth-child(4) { animation-delay: 0.35s; }
-    .fade-in:nth-child(5) { animation-delay: 0.45s; }
-    @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
-""" + REDUCED_MOTION_CSS
-
-CHANGELOG_CSS = SUB_CSS + """    .release { margin-bottom: 2.75rem; }
-    .release + .release { border-top: 1px solid var(--border); padding-top: 2.75rem; }
-    .release-head { display: flex; align-items: baseline; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 0.4rem; }
-    .release-head h2 { margin-bottom: 0; }
-    .release-date { font-size: 0.82rem; color: var(--text-tertiary); letter-spacing: 0.02em; }
-    .badge {
-      display: inline-block; font-size: 0.72rem; font-weight: 500;
-      letter-spacing: 0.06em; text-transform: uppercase;
-      padding: 0.28rem 0.62rem; border-radius: 999px; margin-bottom: 1rem;
-      border: 1px solid rgba(74,158,255,0.35); color: var(--primary-bright);
-    }
-    .badge.review { border-color: rgba(255,190,90,0.5); color: #FFCF8E; }
-    .badge.beta { border-color: rgba(61,207,207,0.5); color: #7EEAEA; }
-    .release p a { color: var(--primary-bright); }
-"""
 
 LANDING_CSS = """  :root{
     --bg: #0A1628;
@@ -651,8 +295,6 @@ LANDING_CSS = """  :root{
   .legend .l-samples{ background:var(--violet); }
   .legend .l-base{ background:var(--teal); box-shadow:0 0 6px var(--teal); }
   .legend .l-dot{ width:10px; height:10px; border-radius:50%; background:var(--text-1); }
-  .baseline-figure{ border-radius:28px; padding:32px 28px; background:var(--card); box-shadow:inset 0 0 0 1px var(--edge); }
-  .baseline-figure svg{ width:100%; height:auto; display:block; }
 
   /* ---------- FEATURE PANELS ---------- */
   .panel{
@@ -818,6 +460,68 @@ LANDING_CSS = """  :root{
   }
 """
 
+# The inner pages (support, privacy, accessibility, changelog, legal) share the
+# landing's look: same header, footer, fonts and cards, on a narrower column.
+INNER_CSS = LANDING_CSS + """
+  .page{ position:relative; overflow:hidden; padding:clamp(120px, 14vw, 168px) 0 clamp(64px, 8vw, 110px); }
+  .page .mesh{ height:900px; opacity:0.75; }
+  .container{ position:relative; max-width:760px; margin:0 auto; padding:0 clamp(20px, 4vw, 48px); }
+  .container > header{ margin-bottom:48px; }
+  .back-link{
+    display:inline-block; margin-bottom:28px; font-family:var(--mono); font-size:12px;
+    letter-spacing:0.1em; text-transform:uppercase; color:var(--teal); text-decoration:none;
+  }
+  .back-link:hover{ text-decoration:underline; text-underline-offset:4px; }
+  .page-title, .app-name{ font-size:clamp(40px, 6.4vw, 80px); font-weight:800; letter-spacing:-0.045em; line-height:1; text-wrap:balance; }
+  /* One long word ("Datenschutzerklärung") would run off the column: let the language hyphenate it. */
+  .page-title, .container h2{ -webkit-hyphens:auto; hyphens:auto; overflow-wrap:break-word; }
+  .page-meta, .app-tagline{ margin-top:18px; font-family:var(--mono); color:var(--text-3); }
+  .app-tagline{ font-size:12px; letter-spacing:0.1em; text-transform:uppercase; }
+  .page-meta{ font-size:13.5px; letter-spacing:0.02em; line-height:1.6; max-width:60ch; }
+  .container section{ margin-bottom:44px; }
+  .container h2{ font-size:clamp(22px, 2.4vw, 30px); letter-spacing:-0.03em; line-height:1.2; margin-bottom:14px; }
+  .container p{ color:var(--text-2); font-size:16.5px; line-height:1.75; }
+  .container p + p{ margin-top:12px; }
+  .container ul{ list-style:none; margin-top:12px; }
+  .container li{ position:relative; padding-left:26px; color:var(--text-2); font-size:16.5px; line-height:1.7; margin-bottom:10px; }
+  .container li::before{ content:''; position:absolute; left:4px; top:0.68em; width:8px; height:8px; border-radius:50%; background:var(--teal); }
+  .container strong{ color:var(--text-1); font-weight:700; }
+  .highlight-card{
+    border-radius:24px; padding:24px 26px;
+    background:radial-gradient(120% 120% at 100% 0%, rgba(61,207,207,0.16), transparent 60%), var(--card);
+    box-shadow:inset 0 0 0 1px var(--edge);
+  }
+  .container .highlight-card p{ color:var(--text-1); font-size:18px; font-weight:500; line-height:1.55; }
+  .divider{ height:1px; background:var(--hairline); margin:48px 0; }
+  .faq-item{ border-radius:22px; padding:22px 24px; margin-bottom:12px; background:var(--card); box-shadow:inset 0 0 0 1px var(--edge); scroll-margin-top:96px; }
+  .faq-item:target{ box-shadow:inset 0 0 0 1.5px var(--teal); }
+  .faq-item h3{ font-size:18px; font-weight:700; letter-spacing:-0.02em; line-height:1.35; margin-bottom:8px; }
+  .container .faq-item p{ font-size:15.5px; }
+  .faq-item a, .contact-link, .release p a{ color:var(--teal); text-underline-offset:3px; }
+  .contact-card{ border-radius:24px; padding:28px; background:var(--card); box-shadow:inset 0 0 0 1px var(--edge); }
+  .container .contact-card p{ margin-bottom:16px; }
+  .contact-link{ font-weight:700; }
+  .fade-in{ opacity:0; transform:translateY(16px); animation:fadeUp .6s ease forwards; }
+  .fade-in:nth-child(2){ animation-delay:.08s; } .fade-in:nth-child(3){ animation-delay:.16s; }
+  .fade-in:nth-child(4){ animation-delay:.24s; } .fade-in:nth-child(5){ animation-delay:.32s; }
+  @keyframes fadeUp{ to{ opacity:1; transform:none; } }
+  @media (prefers-reduced-motion: reduce){ .fade-in{ animation:none; opacity:1; transform:none; } }
+"""
+
+CHANGELOG_CSS = INNER_CSS + """
+  .release{ margin-bottom:44px; }
+  .fade-in + .fade-in > .release{ border-top:1px solid var(--hairline); padding-top:44px; }
+  .release-head{ display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; margin-bottom:8px; }
+  .container .release-head h2{ margin-bottom:0; }
+  .release-date{ font-family:var(--mono); font-size:12px; letter-spacing:0.06em; color:var(--text-3); }
+  .badge{
+    display:inline-block; margin-bottom:14px; padding:3px 10px; border-radius:999px;
+    font-family:var(--mono); font-size:11px; letter-spacing:0.08em; text-transform:uppercase;
+    color:var(--teal); box-shadow:inset 0 0 0 1px rgba(61,207,207,0.5);
+  }
+  .badge.review{ color:#FFCF8E; box-shadow:inset 0 0 0 1px rgba(255,190,90,0.5); }
+"""
+
 HEAD = """<!DOCTYPE html>
 <html lang="{lang}">
 <head>
@@ -827,7 +531,8 @@ HEAD = """<!DOCTYPE html>
 {seo}
   <link rel="icon" href="/assets/icon-1024.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Fraunces:ital,opsz,wght@1,9..144,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <style>
 {css}  </style>
 </head>
@@ -851,11 +556,71 @@ LANDING_HEAD = """<!DOCTYPE html>
 </head>
 """
 
-def footer(t, page, code):
-    return f"""    <footer>
-      <p>© 2026 Vela HRV · {t['rights']} · <a href="{path_for(code, 'legal')}">{LEGAL[code]['footer']}</a></p>
+def site_header(code, t, home):
+    """The header of every page. On the landing the links are anchors and the glass
+    comes with the scroll; elsewhere they point back to the landing's sections."""
+    L = t["landing"]; R = L.get("redesign", {})
+    base = "" if home else path_for(code, "landing")
+    faq = f'\n      <a href="{base}#faq">{R["nav_faq"]}</a>' if R.get("faq") else ""
+    return f"""<header class="site-head{'' if home else ' scrolled'}">
+ <div class="wrap head-inner">
+  <a class="brand" href="{'#top' if home else path_for(code, 'landing')}">
+    <img src="/assets/icon-1024.png" alt="">
+    vela
+  </a>
+  <nav class="pill" aria-label="Vela">
+      <a href="{base}#battery">{L['nav_battery']}</a>
+      <a href="{base}#stress">{L['nav_stress']}</a>
+      <a href="{base}#pricing">{L['nav_pricing']}</a>{faq}
+  </nav>
+  <a class="cta-pill" href="{APPSTORE_URL}" target="_blank" rel="noopener">{L['nav_cta']}</a>
+ </div>
+</header>"""
+
+def site_footer(code, t, page, home):
+    L = t["landing"]; R = L.get("redesign", {})
+    base = "" if home else path_for(code, "landing")
+    heads = R.get("foot_heads", ("Vela", "", ""))
+    def head(h):
+        return f'<p class="foot-h">{h}</p>' if h else ""
+    faq = f'\n        <a href="{base}#faq">{R["nav_faq"]}</a>' if R.get("faq") else ""
+    return f"""<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="brand" href="{'#top' if home else path_for(code, 'landing')}"><img src="/assets/icon-1024.png" alt="">vela</a>
+        <p>{L['eyebrow1']}</p>
+      </div>
+      <div class="foot-col">
+        {head(heads[0])}
+        <a href="{base}#battery">{L['nav_battery']}</a>
+        <a href="{base}#stress">{L['nav_stress']}</a>
+        <a href="{base}#pricing">{L['nav_pricing']}</a>{faq}
+        <a href="{path_for(code, 'changelog')}">{L['footer_changelog']}</a>
+      </div>
+      <div class="foot-col">
+        {head(heads[1])}
+        <a href="{path_for(code, 'support')}">{L['footer_support']}</a>
+        <a href="mailto:{MAIL}">{L['footer_contact']}</a>
+      </div>
+      <div class="foot-col">
+        {head(heads[2])}
+        <a href="{path_for(code, 'privacy')}">{L['footer_privacy']}</a>
+        <a href="{path_for(code, 'accessibility')}">{t['a11y']['title']}</a>
+        <a href="{path_for(code, 'legal')}">{LEGAL[code]['footer']}</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Vela · {t['rights']}</span>
       {lang_row(page, code, t['lang_label'])}
-    </footer>"""
+    </div>
+  </div>
+  <p class="wordmark" aria-hidden="true">vela</p>
+</footer>"""
+
+PAGE_OPEN = """<main class="page">
+  <div class="mesh" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span></div>
+  <div class="container">"""
 
 def render_support(code, t):
     # An entry can carry a third element, its anchor id, so other pages can link to it.
@@ -868,14 +633,16 @@ def render_support(code, t):
           <p>{a}</p>
         </div>'''
     faqs = "\n\n".join(faq_item(*item) for item in t["faq"])
-    return HEAD.format(lang=code, title=t["support_title"], css=SUPPORT_CSS,
+    return HEAD.format(lang=code, title=t["support_title"], css=INNER_CSS,
                        seo=seo_head(code, "support", t["support_title"], t["about_p1"])) + f"""<body>
-  <div class="container">
+
+{site_header(code, t, home=False)}
+
+{PAGE_OPEN}
     <header>
       <a class="back-link" href="{path_for(code, 'landing')}">{t['back_home']}</a>
-      {HERO_SVG}
       <h1 class="app-name">Vela HRV</h1>
-      <p class="app-tagline">Apple Watch · Stress Tracking</p>
+      <p class="app-tagline">{t['landing']['eyebrow1']}</p>
     </header>
 
     <div class="fade-in">
@@ -908,8 +675,10 @@ def render_support(code, t):
       </section>
     </div>
 
-{footer(t, 'support', code)}
   </div>
+</main>
+
+{site_footer(code, t, 'support', home=False)}
 </body>
 </html>
 """
@@ -924,9 +693,12 @@ def render_privacy(code, t):
       </section>
     </div>"""
         for h, ps in p["sections"])
-    return HEAD.format(lang=code, title=p["title_tag"], css=SUB_CSS,
+    return HEAD.format(lang=code, title=p["title_tag"], css=INNER_CSS,
                        seo=seo_head(code, "privacy", p["title_tag"], p["highlight"])) + f"""<body>
-  <div class="container">
+
+{site_header(code, t, home=False)}
+
+{PAGE_OPEN}
     <header>
       <a class="back-link" href="{path_for(code, 'support')}">{t['back']}</a>
       <h1 class="page-title">{p['title']}</h1>
@@ -947,8 +719,10 @@ def render_privacy(code, t):
       </section>
     </div>
 
-{footer(t, 'privacy', code)}
   </div>
+</main>
+
+{site_footer(code, t, 'privacy', home=False)}
 </body>
 </html>
 """
@@ -956,9 +730,12 @@ def render_privacy(code, t):
 def render_a11y(code, t):
     a = t["a11y"]
     lis = "\n".join(f"          <li><strong>{s}</strong> {d}</li>" for s, d in a["items"])
-    return HEAD.format(lang=code, title=a["title_tag"], css=SUB_CSS,
+    return HEAD.format(lang=code, title=a["title_tag"], css=INNER_CSS,
                        seo=seo_head(code, "accessibility", a["title_tag"], a["highlight"])) + f"""<body>
-  <div class="container">
+
+{site_header(code, t, home=False)}
+
+{PAGE_OPEN}
     <header>
       <a class="back-link" href="{path_for(code, 'support')}">{t['back']}</a>
       <h1 class="page-title">{a['title']}</h1>
@@ -1002,8 +779,10 @@ def render_a11y(code, t):
       </section>
     </div>
 
-{footer(t, 'accessibility', code)}
   </div>
+</main>
+
+{site_footer(code, t, 'accessibility', home=False)}
 </body>
 </html>
 """
@@ -1036,7 +815,10 @@ def render_changelog(code, t):
     body = "\n".join(blocks)
     return HEAD.format(lang=code, title=c["title_tag"], css=CHANGELOG_CSS,
                        seo=seo_head(code, "changelog", c["title_tag"], c["intro"])) + f"""<body>
-  <div class="container">
+
+{site_header(code, t, home=False)}
+
+{PAGE_OPEN}
     <header>
       <a class="back-link" href="{path_for(code, 'landing')}">{t['back_home']}</a>
       <h1 class="page-title">{c['title']}</h1>
@@ -1047,8 +829,10 @@ def render_changelog(code, t):
 
 {body}
 
-{footer(t, 'changelog', code)}
   </div>
+</main>
+
+{site_footer(code, t, 'changelog', home=False)}
 </body>
 </html>
 """
@@ -1115,7 +899,7 @@ def render_landing(code, t):
     V = L["v2"]
     # Copy added with the 2026-12 redesign. Languages without it yet fall back to the
     # previous blocks (static chart, no FAQ, no footer headings).
-    R = L.get("redesign", {})
+    R = L["redesign"]
     faq_link = path_for(code, "support") + "#medical"
     privacy_link = path_for(code, "privacy")
     tier_badge = {"free": f'<span class="tier">{L["tier_free"]}</span>',
@@ -1167,12 +951,10 @@ def render_landing(code, t):
     battery_order = (0, 1, 2)   # charge · curve (front) · spent
     stress_order = (1, 0, 2)    # trend · score (front) · ranges
 
-    nav_faq = f'\n      <a href="#faq">{R["nav_faq"]}</a>' if R.get("nav_faq") else ""
     hero_chips = "\n".join(f'          <li class="chip">{c}</li>' for c in R.get("hero_chips", []))
     hero_label = f' role="img" aria-label="{esc_attr(R["hero_alt"])}"' if R.get("hero_alt") else ' aria-hidden="true"'
 
-    if R.get("demo_you"):
-        baseline_visual = f'''      <figure class="demo" data-demo data-who="you" data-reveal>
+    baseline_visual = f'''      <figure class="demo" data-demo data-who="you" data-reveal>
         <div class="seg" role="group" aria-label="{esc_attr(R['demo_label'])}">
           <button type="button" data-who="you" aria-pressed="true" data-note="{esc_attr(R['demo_you_note'])}">{R['demo_you']}</button>
           <button type="button" data-who="other" aria-pressed="false" data-note="{esc_attr(R['demo_other_note'])}">{R['demo_other']}</button>
@@ -1204,21 +986,6 @@ def render_landing(code, t):
           <span><i class="l-base"></i>{R['demo_legend_base']}</span>
         </div>
       </figure>'''
-    else:
-        baseline_visual = f'''      <div class="baseline-figure" data-reveal>
-        <svg viewBox="0 0 800 180" preserveAspectRatio="none" aria-hidden="true">
-          <line x1="0" y1="70" x2="800" y2="70" stroke="rgba(245,248,252,0.28)" stroke-width="1.5" stroke-dasharray="6 7"/>
-          <path d="M0,120 C40,60 80,150 120,90 C160,40 200,140 240,100 C280,50 320,130 360,80 C400,110 440,55 480,120 C520,70 560,150 600,90 C640,50 680,130 720,95 C750,75 780,110 800,90"
-                fill="none" stroke="var(--violet)" stroke-width="2" opacity="0.75"/>
-          <path d="M0,95 C60,88 120,100 180,92 C240,85 300,96 360,90 C420,86 480,93 540,88 C600,85 660,90 720,87 C750,86 780,88 800,87"
-                fill="none" stroke="#3DCFCF" stroke-width="2.5" style="filter:drop-shadow(0 0 6px rgba(61,207,207,0.55))"/>
-        </svg>
-        <div class="legend">
-          <span><i class="l-pop"></i>{L['legend1']}</span>
-          <span><i class="l-samples"></i>{L['legend2']}</span>
-          <span><i class="l-base"></i>{L['legend3']}</span>
-        </div>
-      </div>'''
 
     faq_section = ""
     if R.get("faq"):
@@ -1251,29 +1018,12 @@ def render_landing(code, t):
   </section>
 '''
 
-    heads = R.get("foot_heads", ("Vela", "", ""))
-    foot_faq = f'\n        <a href="#faq">{R["nav_faq"]}</a>' if R.get("faq") else ""
-    def foot_head(h):
-        return f'<p class="foot-h">{h}</p>' if h else ""
 
     return LANDING_HEAD.format(lang=code, title=L["title_tag"], css=LANDING_CSS,
                                seo=seo_head(code, "landing", L["title_tag"], L["meta_desc"]),
                                jsonld=app_json_ld(code, t)) + f"""<body>
 
-<header class="site-head">
- <div class="wrap head-inner">
-  <a class="brand" href="#top">
-    <img src="/assets/icon-1024.png" alt="">
-    vela
-  </a>
-  <nav class="pill" aria-label="vela">
-      <a href="#battery">{L['nav_battery']}</a>
-      <a href="#stress">{L['nav_stress']}</a>
-      <a href="#pricing">{L['nav_pricing']}</a>{nav_faq}
-  </nav>
-  <a class="cta-pill" href="{APPSTORE_URL}" target="_blank" rel="noopener">{L['nav_cta']}</a>
- </div>
-</header>
+{site_header(code, t, home=True)}
 
 <main id="top">
 
@@ -1411,39 +1161,7 @@ def render_landing(code, t):
 
 </main>
 
-<footer class="site-foot">
-  <div class="wrap">
-    <div class="foot-grid">
-      <div class="foot-brand">
-        <a class="brand" href="#top"><img src="/assets/icon-1024.png" alt="">vela</a>
-        <p>{L['eyebrow1']}</p>
-      </div>
-      <div class="foot-col">
-        {foot_head(heads[0])}
-        <a href="#battery">{L['nav_battery']}</a>
-        <a href="#stress">{L['nav_stress']}</a>
-        <a href="#pricing">{L['nav_pricing']}</a>{foot_faq}
-        <a href="{path_for(code, 'changelog')}">{L['footer_changelog']}</a>
-      </div>
-      <div class="foot-col">
-        {foot_head(heads[1])}
-        <a href="{path_for(code, 'support')}">{L['footer_support']}</a>
-        <a href="mailto:{MAIL}">{L['footer_contact']}</a>
-      </div>
-      <div class="foot-col">
-        {foot_head(heads[2])}
-        <a href="{privacy_link}">{L['footer_privacy']}</a>
-        <a href="{path_for(code, 'accessibility')}">{t['a11y']['title']}</a>
-        <a href="{path_for(code, 'legal')}">{LEGAL[code]['footer']}</a>
-      </div>
-    </div>
-    <div class="foot-bottom">
-      <span>© 2026 Vela</span>
-      {lang_row('landing', code, t['lang_label'])}
-    </div>
-  </div>
-  <p class="wordmark" aria-hidden="true">vela</p>
-</footer>
+{site_footer(code, t, 'landing', home=True)}
 
 <script>
 {LANDING_JS}</script>
@@ -4173,9 +3891,12 @@ def render_legal(code, t):
       </section>
     </div>"""
         for h, ps in g["sections"])
-    return HEAD.format(lang=code, title=g["title_tag"], css=SUB_CSS,
+    return HEAD.format(lang=code, title=g["title_tag"], css=INNER_CSS,
                        seo=seo_head(code, "legal", g["title_tag"], g["highlight"])) + f"""<body>
-  <div class="container">
+
+{site_header(code, t, home=False)}
+
+{PAGE_OPEN}
     <header>
       <a class="back-link" href="{path_for(code, 'landing')}">{t['back_home']}</a>
       <h1 class="page-title">{g['title']}</h1>
@@ -4196,8 +3917,10 @@ def render_legal(code, t):
     </div>
 {sections}
 
-{footer(t, 'legal', code)}
   </div>
+</main>
+
+{site_footer(code, t, 'legal', home=False)}
 </body>
 </html>
 """
@@ -4235,8 +3958,9 @@ Sitemap: {SITE_URL}/sitemap.xml
 
 # ---------------------------------------------------------------------------
 # Redesign (2026-12): an interactive version of the baseline chart, an FAQ on the
-# landing page and footer headings. Prototype in Spanish first; a language without
-# this block keeps the static chart and has no FAQ section.
+# landing page, hero chips and footer headings. Each language keeps the register its
+# landing already uses (fr, pt, cs and el formal) and names Settings, "Delete my data"
+# and the stress levels as the app does.
 _REDESIGN = {
   "es": {
     "nav_faq": "Preguntas",
@@ -4267,8 +3991,330 @@ _REDESIGN = {
     "card_h": "Vela para Apple Watch",
     "foot_heads": ("Vela", "Ayuda", "Legal"),
   },
+  "en": {
+    "nav_faq": "FAQ",
+    "hero_chips": ["No subscription", "Calculated on the watch", "12 languages"],
+    "hero_alt": "Three Apple Watch Ultra running Vela: in the middle, the day's battery curve; on either side, the stress level and the night's charge.",
+    "demo_label": "The same HRV reading, measured against two baselines",
+    "demo_you": "You", "demo_other": "Someone else",
+    "demo_you_note": "For you, 25 ms is above your average: Vela shows it as low stress.",
+    "demo_other_note": "For someone else, the same 25 ms is well below their average: Vela shows it as high stress.",
+    "demo_reading": "Today: 25 ms",
+    "demo_legend_base": "Personal baseline",
+    "faq_eyebrow": "FAQ", "faq_h2": "Before you download it.",
+    "faq": [
+      ("Do I need an iPhone app?",
+       "No. Vela is an Apple Watch-only app: it reads your data, does the calculations and shows you everything on the watch. You install it from the App Store, on the watch or on your iPhone."),
+      ("Which Apple Watch do I need?",
+       "One with watchOS 26 or later. Vela uses the heart rate variability your watch already records on its own throughout the day, so you don't need to measure anything."),
+      ("How long until it works?",
+       "If your Apple Watch already has HRV data, from day one. If not, your baseline takes 7 to 14 days to settle, and Vela tells you how long is left."),
+      ("Is there a subscription?",
+       "No, and there never will be. Stress and each night's charge are free. The Battery through the day, its curve and its history are Vela Pro, a one-time purchase."),
+      ("Where is my data stored?",
+       "The health data Vela reads stays on your Apple Watch. Only the results it calculates go to your private iCloud, so you can see them on your other watches too. Vela has no servers, and you can delete it all from Settings → Delete my data. The details are in the <a href=\"{privacy}\">privacy policy</a>."),
+      ("Is it a medical device?",
+       "No. Vela is a wellness app: it compares your HRV with your own average, but it doesn't diagnose or treat any condition. If anything you see worries you, talk to a healthcare professional (<a href=\"{faq}\">more on this</a>)."),
+    ],
+    "faq_more": "More questions in Support",
+    "card_h": "Vela for Apple Watch",
+    "foot_heads": ("Vela", "Help", "Legal"),
+  },
+  "ca": {
+    "nav_faq": "Preguntes",
+    "hero_chips": ["Sense subscripció", "Calculat al rellotge", "12 idiomes"],
+    "hero_alt": "Tres Apple Watch Ultra amb Vela: al centre, la corba de bateria del dia; als costats, el nivell d'estrès i la càrrega de la nit.",
+    "demo_label": "La mateixa lectura d'HRV, mesurada contra dues línies base",
+    "demo_you": "Tu", "demo_other": "Una altra persona",
+    "demo_you_note": "Per a tu, 25 ms és per sobre de la teva mitjana: Vela ho marca com a estrès baix.",
+    "demo_other_note": "Per a una altra persona, els mateixos 25 ms són molt per sota de la seva mitjana: Vela ho marca com a estrès alt.",
+    "demo_reading": "Avui: 25 ms",
+    "demo_legend_base": "Línia base personal",
+    "faq_eyebrow": "Preguntes", "faq_h2": "Abans de descarregar-la.",
+    "faq": [
+      ("Necessito una app a l'iPhone?",
+       "No. Vela és una app només per a l'Apple Watch: llegeix les teves dades, calcula i t'ho mostra tot al rellotge. La instal·les des de l'App Store, al rellotge o a l'iPhone."),
+      ("Quin Apple Watch necessito?",
+       "Un amb watchOS 26 o posterior. Vela fa servir la variabilitat de la freqüència cardíaca que el rellotge ja registra sol al llarg del dia, així que no cal que mesuris res."),
+      ("Quant triga a funcionar?",
+       "Si el teu Apple Watch ja té dades d'HRV, des del primer dia. Si no, la teva línia base triga entre 7 i 14 dies a assentar-se, i Vela et diu quant hi falta."),
+      ("Hi ha subscripció?",
+       "No, i no n'hi haurà. L'estrès i la càrrega de cada nit són gratuïts. La Bateria al llarg del dia, la seva corba i el seu historial són Vela Pro, una compra única."),
+      ("On es guarden les meves dades?",
+       "Les dades de salut que llegeix Vela es queden al teu Apple Watch. Al teu iCloud privat només hi van els resultats que calcula, perquè també els vegis als teus altres rellotges. Vela no té servidors, i pots esborrar-ho tot des d'Ajustos → Esborra les meves dades. Els detalls són a la <a href=\"{privacy}\">política de privadesa</a>."),
+      ("És un dispositiu mèdic?",
+       "No. Vela és una app de benestar: compara la teva HRV amb la teva pròpia mitjana, però no diagnostica ni tracta cap malaltia. Si alguna cosa del que veus et preocupa, parla'n amb un professional sanitari (<a href=\"{faq}\">t'ho expliquem</a>)."),
+    ],
+    "faq_more": "Més preguntes a Suport",
+    "card_h": "Vela per a l'Apple Watch",
+    "foot_heads": ("Vela", "Ajuda", "Legal"),
+  },
+  "eu": {
+    "nav_faq": "Galderak",
+    "hero_chips": ["Harpidetzarik gabe", "Erlojuan kalkulatua", "12 hizkuntza"],
+    "hero_alt": "Hiru Apple Watch Ultra Velarekin: erdian, eguneko bateria-kurba; alboetan, estres-maila eta gaueko karga.",
+    "demo_label": "HRV irakurketa bera, bi oinarri-lerroren aurka neurtuta",
+    "demo_you": "Zu", "demo_other": "Beste pertsona bat",
+    "demo_you_note": "Zuretzat, 25 ms zure batez bestekoaren gainetik dago: Velak estres baxu gisa markatzen du.",
+    "demo_other_note": "Beste pertsona batentzat, 25 ms horiek bere batez bestekoaren oso azpitik daude: Velak estres altu gisa markatzen du.",
+    "demo_reading": "Gaur: 25 ms",
+    "demo_legend_base": "Oinarri-lerro pertsonala",
+    "faq_eyebrow": "Galderak", "faq_h2": "Deskargatu aurretik.",
+    "faq": [
+      ("iPhonean aplikaziorik behar dut?",
+       "Ez. Vela Apple Watch-erako aplikazioa baino ez da: zure datuak irakurtzen ditu, kalkuluak egiten ditu eta dena erlojuan erakusten dizu. App Store-tik instalatzen duzu, erlojuan edo iPhonean."),
+      ("Zein Apple Watch behar dut?",
+       "watchOS 26 edo berriagoa duen bat. Velak erlojuak egunean zehar berez erregistratzen duen bihotz-maiztasunaren aldakortasuna erabiltzen du; beraz, ez duzu ezer neurtu behar."),
+      ("Zenbat behar du funtzionatzeko?",
+       "Zure Apple Watch-ak HRV daturik badu, lehen egunetik. Bestela, zure oinarri-lerroak 7 eta 14 egun artean behar ditu finkatzeko, eta Velak zenbat falta den esaten dizu."),
+      ("Harpidetzarik ba al dago?",
+       "Ez, eta ez da egongo. Estresa eta gau bakoitzeko karga doakoak dira. Egun osoko Bateria, haren kurba eta historia Vela Pro dira, erosketa bakarra."),
+      ("Non gordetzen dira nire datuak?",
+       "Velak irakurtzen dituen osasun-datuak zure Apple Watch-ean geratzen dira. Zure iCloud pribatura kalkulatzen dituen emaitzak baino ez doaz, beste erlojuetan ere ikus ditzazun. Velak ez du zerbitzaririk, eta dena ezaba dezakezu Ezarpenak → Ezabatu nire datuak atalean. Xehetasunak <a href=\"{privacy}\">pribatutasun-politikan</a> daude."),
+      ("Gailu medikoa da?",
+       "Ez. Vela ongizate-aplikazio bat da: zure HRV zure batez bestekoarekin alderatzen du, baina ez du gaixotasunik diagnostikatzen ez tratatzen. Ikusten duzun zerbaitek kezkatzen bazaitu, galdetu osasun-profesional bati (<a href=\"{faq}\">azalpen gehiago</a>)."),
+    ],
+    "faq_more": "Galdera gehiago Laguntzan",
+    "card_h": "Vela Apple Watch-erako",
+    "foot_heads": ("Vela", "Laguntza", "Lege-informazioa"),
+  },
+  "gl": {
+    "nav_faq": "Preguntas",
+    "hero_chips": ["Sen subscrición", "Calculado no reloxo", "12 idiomas"],
+    "hero_alt": "Tres Apple Watch Ultra con Vela: no centro, a curva de batería do día; aos lados, o nivel de estrés e a carga da noite.",
+    "demo_label": "A mesma lectura de HRV, medida contra dúas liñas base",
+    "demo_you": "Ti", "demo_other": "Outra persoa",
+    "demo_you_note": "Para ti, 25 ms está por riba da túa media: Vela márcao como estrés baixo.",
+    "demo_other_note": "Para outra persoa, os mesmos 25 ms están moi por baixo da súa media: Vela márcao como estrés alto.",
+    "demo_reading": "Hoxe: 25 ms",
+    "demo_legend_base": "Liña base persoal",
+    "faq_eyebrow": "Preguntas", "faq_h2": "Antes de descargala.",
+    "faq": [
+      ("Necesito unha app no iPhone?",
+       "Non. Vela é unha app só para Apple Watch: le os teus datos, calcula e amósacho todo no reloxo. Instálala desde a App Store, no reloxo ou no iPhone."),
+      ("Que Apple Watch necesito?",
+       "Un con watchOS 26 ou posterior. Vela usa a variabilidade da frecuencia cardíaca que o reloxo xa rexistra só ao longo do día, así que non fai falta que midas nada."),
+      ("Canto tarda en funcionar?",
+       "Se o teu Apple Watch xa ten datos de HRV, desde o primeiro día. Se non, a túa liña base tarda entre 7 e 14 días en asentarse, e Vela dicche canto falta."),
+      ("Hai subscrición?",
+       "Non, e non a haberá. O estrés e a carga de cada noite son de balde. A Batería ao longo do día, a súa curva e o seu histórico son Vela Pro, unha compra única."),
+      ("Onde se gardan os meus datos?",
+       "Os datos de saúde que le Vela quedan no teu Apple Watch. Ao teu iCloud privado só van os resultados que calcula, para que os vexas tamén nos teus outros reloxos. Vela non ten servidores, e podes borralo todo desde Axustes → Borrar os meus datos. Os detalles están na <a href=\"{privacy}\">política de privacidade</a>."),
+      ("É un dispositivo médico?",
+       "Non. Vela é unha app de benestar: compara a túa HRV coa túa propia media, pero non diagnostica nin trata ningunha enfermidade. Se algo do que ves che preocupa, coméntao cun profesional sanitario (<a href=\"{faq}\">contámosche máis</a>)."),
+    ],
+    "faq_more": "Máis preguntas en Soporte",
+    "card_h": "Vela para Apple Watch",
+    "foot_heads": ("Vela", "Axuda", "Legal"),
+  },
+  "fr": {
+    "nav_faq": "Questions",
+    "hero_chips": ["Sans abonnement", "Calculé sur la montre", "12 langues"],
+    "hero_alt": "Trois Apple Watch Ultra avec Vela : au centre, la courbe de batterie de la journée ; de chaque côté, le niveau de stress et la charge de la nuit.",
+    "demo_label": "La même mesure de VFC, comparée à deux références",
+    "demo_you": "Vous", "demo_other": "Une autre personne",
+    "demo_you_note": "Pour vous, 25 ms est au-dessus de votre moyenne : Vela l'indique comme un stress faible.",
+    "demo_other_note": "Pour une autre personne, les mêmes 25 ms sont bien en dessous de sa moyenne : Vela l'indique comme un stress élevé.",
+    "demo_reading": "Aujourd'hui : 25 ms",
+    "demo_legend_base": "Référence personnelle",
+    "faq_eyebrow": "Questions", "faq_h2": "Avant de la télécharger.",
+    "faq": [
+      ("Ai-je besoin d'une app sur l'iPhone ?",
+       "Non. Vela est une app uniquement pour Apple Watch : elle lit vos données, fait les calculs et vous montre tout sur la montre. Vous l'installez depuis l'App Store, sur la montre ou sur l'iPhone."),
+      ("De quelle Apple Watch ai-je besoin ?",
+       "D'une Apple Watch sous watchOS 26 ou ultérieur. Vela utilise la variabilité de la fréquence cardiaque que la montre enregistre déjà d'elle-même au fil de la journée : vous n'avez rien à mesurer."),
+      ("Combien de temps avant qu'elle fonctionne ?",
+       "Si votre Apple Watch a déjà des données de VFC, dès le premier jour. Sinon, votre référence met entre 7 et 14 jours à se stabiliser, et Vela vous dit combien de temps il reste."),
+      ("Y a-t-il un abonnement ?",
+       "Non, et il n'y en aura jamais. Le stress et la charge de chaque nuit sont gratuits. La Batterie au fil de la journée, sa courbe et son historique font partie de Vela Pro, un achat unique."),
+      ("Où sont stockées mes données ?",
+       "Les données de santé que lit Vela restent sur votre Apple Watch. Seuls les résultats qu'elle calcule vont dans votre iCloud privé, pour que vous les voyiez aussi sur vos autres montres. Vela n'a pas de serveurs, et vous pouvez tout effacer depuis Réglages → Supprimer mes données. Les détails sont dans la <a href=\"{privacy}\">politique de confidentialité</a>."),
+      ("Est-ce un dispositif médical ?",
+       "Non. Vela est une app de bien-être : elle compare votre VFC à votre propre moyenne, mais elle ne diagnostique ni ne traite aucune maladie. Si quelque chose vous inquiète, parlez-en à un professionnel de santé (<a href=\"{faq}\">on vous explique pourquoi</a>)."),
+    ],
+    "faq_more": "Plus de questions dans l'Assistance",
+    "card_h": "Vela pour Apple Watch",
+    "foot_heads": ("Vela", "Aide", "Légal"),
+  },
+  "de": {
+    "nav_faq": "Fragen",
+    "hero_chips": ["Kein Abo", "Auf der Uhr berechnet", "12 Sprachen"],
+    "hero_alt": "Drei Apple Watch Ultra mit Vela: in der Mitte die Batteriekurve des Tages, links und rechts das Stresslevel und die Ladung der Nacht.",
+    "demo_label": "Derselbe HRV-Wert, gemessen an zwei Baselines",
+    "demo_you": "Du", "demo_other": "Jemand anderes",
+    "demo_you_note": "Für dich liegen 25 ms über deinem Durchschnitt: Vela zeigt das als niedrigen Stress.",
+    "demo_other_note": "Für jemand anderen liegen dieselben 25 ms weit unter dem eigenen Durchschnitt: Vela zeigt das als hohen Stress.",
+    "demo_reading": "Heute: 25 ms",
+    "demo_legend_base": "Persönliche Baseline",
+    "faq_eyebrow": "Fragen", "faq_h2": "Bevor du sie lädst.",
+    "faq": [
+      ("Brauche ich eine App auf dem iPhone?",
+       "Nein. Vela ist eine reine Apple-Watch-App: Sie liest deine Daten, rechnet und zeigt dir alles auf der Uhr. Du installierst sie aus dem App Store, auf der Uhr oder auf dem iPhone."),
+      ("Welche Apple Watch brauche ich?",
+       "Eine mit watchOS 26 oder neuer. Vela nutzt die Herzfrequenzvariabilität, die deine Uhr im Laufe des Tages ohnehin von selbst aufzeichnet – du musst also nichts messen."),
+      ("Wie lange dauert es, bis es funktioniert?",
+       "Wenn deine Apple Watch schon HRV-Daten hat, ab dem ersten Tag. Sonst braucht deine Baseline 7 bis 14 Tage, um sich einzupendeln, und Vela sagt dir, wie lange es noch dauert."),
+      ("Gibt es ein Abo?",
+       "Nein, und es wird auch keins geben. Stress und die Ladung jeder Nacht sind kostenlos. Die Batterie über den Tag, ihre Kurve und ihr Verlauf gehören zu Vela Pro, einem Einmalkauf."),
+      ("Wo werden meine Daten gespeichert?",
+       "Die Gesundheitsdaten, die Vela liest, bleiben auf deiner Apple Watch. In dein privates iCloud gehen nur die Ergebnisse, die Vela berechnet, damit du sie auch auf deinen anderen Uhren siehst. Vela hat keine Server, und du kannst alles unter Einstellungen → Meine Daten löschen entfernen. Die Details stehen in der <a href=\"{privacy}\">Datenschutzerklärung</a>."),
+      ("Ist das ein Medizinprodukt?",
+       "Nein. Vela ist eine Wellness-App: Sie vergleicht deine HRV mit deinem eigenen Durchschnitt, stellt aber keine Diagnosen und behandelt keine Krankheiten. Wenn dich etwas beunruhigt, sprich mit medizinischem Fachpersonal (<a href=\"{faq}\">mehr dazu</a>)."),
+    ],
+    "faq_more": "Weitere Fragen im Support",
+    "card_h": "Vela für die Apple Watch",
+    "foot_heads": ("Vela", "Hilfe", "Rechtliches"),
+  },
+  "it": {
+    "nav_faq": "Domande",
+    "hero_chips": ["Nessun abbonamento", "Calcolato sull'orologio", "12 lingue"],
+    "hero_alt": "Tre Apple Watch Ultra con Vela: al centro, la curva della batteria della giornata; ai lati, il livello di stress e la carica della notte.",
+    "demo_label": "La stessa lettura di HRV, misurata rispetto a due baseline",
+    "demo_you": "Tu", "demo_other": "Un'altra persona",
+    "demo_you_note": "Per te, 25 ms è sopra la tua media: Vela lo segna come stress basso.",
+    "demo_other_note": "Per un'altra persona, gli stessi 25 ms sono molto sotto la sua media: Vela lo segna come stress alto.",
+    "demo_reading": "Oggi: 25 ms",
+    "demo_legend_base": "Baseline personale",
+    "faq_eyebrow": "Domande", "faq_h2": "Prima di scaricarla.",
+    "faq": [
+      ("Mi serve un'app sull'iPhone?",
+       "No. Vela è un'app solo per Apple Watch: legge i tuoi dati, fa i calcoli e ti mostra tutto sull'orologio. La installi dall'App Store, sull'orologio o sull'iPhone."),
+      ("Quale Apple Watch mi serve?",
+       "Uno con watchOS 26 o successivo. Vela usa la variabilità della frequenza cardiaca che l'orologio registra già da solo durante la giornata, quindi non devi misurare niente."),
+      ("Quanto ci mette a funzionare?",
+       "Se il tuo Apple Watch ha già dati di HRV, dal primo giorno. Altrimenti la tua baseline impiega tra 7 e 14 giorni ad assestarsi, e Vela ti dice quanto manca."),
+      ("C'è un abbonamento?",
+       "No, e non ci sarà. Lo stress e la carica di ogni notte sono gratis. La Batteria durante la giornata, la sua curva e la sua cronologia fanno parte di Vela Pro, un acquisto unico."),
+      ("Dove vengono salvati i miei dati?",
+       "I dati sulla salute che legge Vela restano sul tuo Apple Watch. Sul tuo iCloud privato vanno solo i risultati che calcola, così li vedi anche sugli altri tuoi orologi. Vela non ha server, e puoi cancellare tutto da Impostazioni → Elimina i miei dati. I dettagli sono nell'<a href=\"{privacy}\">informativa sulla privacy</a>."),
+      ("È un dispositivo medico?",
+       "No. Vela è un'app di benessere: confronta la tua HRV con la tua media, ma non diagnostica né cura alcuna malattia. Se qualcosa di quello che vedi ti preoccupa, parlane con un professionista sanitario (<a href=\"{faq}\">ti spieghiamo perché</a>)."),
+    ],
+    "faq_more": "Altre domande nel Supporto",
+    "card_h": "Vela per Apple Watch",
+    "foot_heads": ("Vela", "Aiuto", "Note legali"),
+  },
+  "pt": {
+    "nav_faq": "Perguntas",
+    "hero_chips": ["Sem subscrição", "Calculado no relógio", "12 idiomas"],
+    "hero_alt": "Três Apple Watch Ultra com a Vela: ao centro, a curva da bateria do dia; dos lados, o nível de stress e a carga da noite.",
+    "demo_label": "A mesma leitura de HRV, medida contra duas linhas de base",
+    "demo_you": "Para si", "demo_other": "Para outra pessoa",
+    "demo_you_note": "Para si, 25 ms está acima da sua média: a Vela marca-o como stress baixo.",
+    "demo_other_note": "Para outra pessoa, os mesmos 25 ms estão muito abaixo da média dela: a Vela marca-o como stress alto.",
+    "demo_reading": "Hoje: 25 ms",
+    "demo_legend_base": "Linha de base pessoal",
+    "faq_eyebrow": "Perguntas", "faq_h2": "Antes de a transferir.",
+    "faq": [
+      ("Preciso de uma app no iPhone?",
+       "Não. A Vela é uma app só para Apple Watch: lê os seus dados, faz os cálculos e mostra-lhe tudo no relógio. Instala-a a partir da App Store, no relógio ou no iPhone."),
+      ("De que Apple Watch preciso?",
+       "De um com watchOS 26 ou posterior. A Vela usa a variabilidade da frequência cardíaca que o relógio já regista sozinho ao longo do dia, por isso não precisa de medir nada."),
+      ("Quanto tempo demora a funcionar?",
+       "Se o seu Apple Watch já tiver dados de HRV, desde o primeiro dia. Se não, a sua linha de base demora entre 7 e 14 dias a estabilizar, e a Vela diz-lhe quanto falta."),
+      ("Há subscrição?",
+       "Não, nem vai haver. O stress e a carga de cada noite são grátis. A Bateria ao longo do dia, a sua curva e o seu histórico fazem parte do Vela Pro, uma compra única."),
+      ("Onde ficam guardados os meus dados?",
+       "Os dados de saúde que a Vela lê ficam no seu Apple Watch. Para o seu iCloud privado só vão os resultados que calcula, para que os veja também nos seus outros relógios. A Vela não tem servidores, e pode apagar tudo em Definições → Apagar os meus dados. Os detalhes estão na <a href=\"{privacy}\">política de privacidade</a>."),
+      ("É um dispositivo médico?",
+       "Não. A Vela é uma app de bem-estar: compara a sua HRV com a sua própria média, mas não diagnostica nem trata nenhuma doença. Se algo do que vê o preocupar, fale com um profissional de saúde (<a href=\"{faq}\">explicamos porquê</a>)."),
+    ],
+    "faq_more": "Mais perguntas no Suporte",
+    "card_h": "Vela para Apple Watch",
+    "foot_heads": ("Vela", "Ajuda", "Legal"),
+  },
+  "cs": {
+    "nav_faq": "Otázky",
+    "hero_chips": ["Bez předplatného", "Počítá se v hodinkách", "12 jazyků"],
+    "hero_alt": "Troje hodinky Apple Watch Ultra s aplikací Vela: uprostřed křivka baterie za den, po stranách úroveň stresu a nabití za noc.",
+    "demo_label": "Stejné měření HRV porovnané se dvěma základními liniemi",
+    "demo_you": "Vy", "demo_other": "Někdo jiný",
+    "demo_you_note": "Pro vás je 25 ms nad vaším průměrem: Vela to označí jako nízký stres.",
+    "demo_other_note": "Pro někoho jiného je stejných 25 ms hluboko pod jeho průměrem: Vela to označí jako vysoký stres.",
+    "demo_reading": "Dnes: 25 ms",
+    "demo_legend_base": "Osobní základní linie",
+    "faq_eyebrow": "Otázky", "faq_h2": "Než si ji stáhnete.",
+    "faq": [
+      ("Potřebuji aplikaci v iPhonu?",
+       "Ne. Vela je aplikace jen pro Apple Watch: čte vaše data, počítá a všechno vám ukáže v hodinkách. Nainstalujete ji z App Storu, v hodinkách nebo v iPhonu."),
+      ("Jaké Apple Watch potřebuji?",
+       "Hodinky s watchOS 26 nebo novějším. Vela používá variabilitu srdeční frekvence, kterou hodinky během dne zaznamenávají samy, takže nemusíte nic měřit."),
+      ("Jak dlouho trvá, než začne fungovat?",
+       "Pokud už vaše Apple Watch mají data HRV, od prvního dne. Jinak se vaše základní linie ustálí za 7 až 14 dní a Vela vám řekne, kolik ještě zbývá."),
+      ("Je tu předplatné?",
+       "Ne, a nikdy nebude. Stres a nabití každé noci jsou zdarma. Baterie během dne, její křivka a historie patří k Vela Pro, jednorázovému nákupu."),
+      ("Kde se ukládají moje data?",
+       "Zdravotní data, která Vela čte, zůstávají ve vašich Apple Watch. Do vašeho soukromého iCloudu jdou jen výsledky, které spočítá, abyste je viděli i na dalších hodinkách. Vela nemá žádné servery a všechno můžete smazat v Nastavení → Smazat moje data. Podrobnosti najdete v <a href=\"{privacy}\">zásadách ochrany soukromí</a>."),
+      ("Je to zdravotnický prostředek?",
+       "Ne. Vela je wellness aplikace: porovnává vaši HRV s vaším vlastním průměrem, ale nediagnostikuje ani neléčí žádné onemocnění. Pokud vás něco z toho, co vidíte, znepokojuje, obraťte se na zdravotníka (<a href=\"{faq}\">vysvětlujeme proč</a>)."),
+    ],
+    "faq_more": "Další otázky v Podpoře",
+    "card_h": "Vela pro Apple Watch",
+    "foot_heads": ("Vela", "Nápověda", "Právní informace"),
+  },
+  "el": {
+    "nav_faq": "Ερωτήσεις",
+    "hero_chips": ["Χωρίς συνδρομή", "Υπολογίζεται στο ρολόι", "12 γλώσσες"],
+    "hero_alt": "Τρία Apple Watch Ultra με το Vela: στο κέντρο, η καμπύλη μπαταρίας της ημέρας· στα πλάγια, το επίπεδο στρες και η φόρτιση της νύχτας.",
+    "demo_label": "Η ίδια μέτρηση HRV, σε σύγκριση με δύο baseline",
+    "demo_you": "Εσείς", "demo_other": "Κάποιος άλλος",
+    "demo_you_note": "Για εσάς, τα 25 ms είναι πάνω από τον μέσο όρο σας: το Vela το δείχνει ως χαμηλό στρες.",
+    "demo_other_note": "Για κάποιον άλλον, τα ίδια 25 ms είναι πολύ κάτω από τον μέσο όρο του: το Vela το δείχνει ως υψηλό στρες.",
+    "demo_reading": "Σήμερα: 25 ms",
+    "demo_legend_base": "Προσωπικό baseline",
+    "faq_eyebrow": "Ερωτήσεις", "faq_h2": "Πριν το κατεβάσετε.",
+    "faq": [
+      ("Χρειάζομαι εφαρμογή στο iPhone;",
+       "Όχι. Το Vela είναι εφαρμογή μόνο για Apple Watch: διαβάζει τα δεδομένα σας, κάνει τους υπολογισμούς και σας τα δείχνει όλα στο ρολόι. Το εγκαθιστάτε από το App Store, στο ρολόι ή στο iPhone."),
+      ("Ποιο Apple Watch χρειάζομαι;",
+       "Ένα με watchOS 26 ή νεότερο. Το Vela χρησιμοποιεί τη μεταβλητότητα του καρδιακού ρυθμού που το ρολόι ήδη καταγράφει μόνο του μέσα στη μέρα, οπότε δεν χρειάζεται να μετρήσετε τίποτα."),
+      ("Σε πόσο καιρό λειτουργεί;",
+       "Αν το Apple Watch σας έχει ήδη δεδομένα HRV, από την πρώτη μέρα. Αν όχι, το baseline σας χρειάζεται 7 έως 14 ημέρες για να σταθεροποιηθεί, και το Vela σας λέει πόσο μένει."),
+      ("Υπάρχει συνδρομή;",
+       "Όχι, και δεν θα υπάρξει. Το στρες και η φόρτιση κάθε νύχτας είναι δωρεάν. Η Μπαταρία μέσα στη μέρα, η καμπύλη της και το ιστορικό της ανήκουν στο Vela Pro, μια εφάπαξ αγορά."),
+      ("Πού αποθηκεύονται τα δεδομένα μου;",
+       "Τα δεδομένα υγείας που διαβάζει το Vela μένουν στο Apple Watch σας. Στο ιδιωτικό σας iCloud πηγαίνουν μόνο τα αποτελέσματα που υπολογίζει, για να τα βλέπετε και στα άλλα ρολόγια σας. Το Vela δεν έχει διακομιστές, και μπορείτε να τα διαγράψετε όλα από τις Ρυθμίσεις → Διαγραφή δεδομένων μου. Οι λεπτομέρειες βρίσκονται στην <a href=\"{privacy}\">πολιτική απορρήτου</a>."),
+      ("Είναι ιατροτεχνολογικό προϊόν;",
+       "Όχι. Το Vela είναι εφαρμογή ευεξίας: συγκρίνει το HRV σας με τον δικό σας μέσο όρο, αλλά δεν διαγιγνώσκει ούτε θεραπεύει καμία ασθένεια. Αν κάτι από όσα βλέπετε σας ανησυχεί, συζητήστε το με έναν επαγγελματία υγείας (<a href=\"{faq}\">εξηγούμε γιατί</a>)."),
+    ],
+    "faq_more": "Περισσότερες ερωτήσεις στην Υποστήριξη",
+    "card_h": "Vela για Apple Watch",
+    "foot_heads": ("Vela", "Βοήθεια", "Νομικά"),
+  },
+  "ja": {
+    "nav_faq": "よくある質問",
+    "hero_chips": ["サブスクなし", "計算は時計の中で", "12言語"],
+    "hero_alt": "Vela を表示した 3 台の Apple Watch Ultra：中央に一日のバッテリーの推移、左右にストレスレベルと夜の充電。",
+    "demo_label": "同じ HRV の値を、2 つのベースラインと比べる",
+    "demo_you": "あなた", "demo_other": "別の人",
+    "demo_you_note": "あなたにとって、25 ms は平均より上です。Vela はストレス「低い」と表示します。",
+    "demo_other_note": "別の人にとっては、同じ 25 ms でも平均を大きく下回ります。Vela はストレス「高い」と表示します。",
+    "demo_reading": "今日：25 ms",
+    "demo_legend_base": "個人のベースライン",
+    "faq_eyebrow": "よくある質問", "faq_h2": "ダウンロードする前に。",
+    "faq": [
+      ("iPhone のアプリは必要ですか？",
+       "いいえ。Vela は Apple Watch 専用のアプリです。データの読み取りも計算も表示も、すべて時計の中で行います。インストールは App Store から、時計でも iPhone でもできます。"),
+      ("どの Apple Watch が必要ですか？",
+       "watchOS 26 以降の Apple Watch です。Vela は、時計が一日を通して自動で記録している心拍変動を使うので、自分で測定する必要はありません。"),
+      ("使えるようになるまで、どのくらいかかりますか？",
+       "Apple Watch にすでに HRV のデータがあれば、初日から使えます。ない場合は、ベースラインが落ち着くまで 7〜14 日かかり、あと何日かを Vela が知らせます。"),
+      ("サブスクリプションはありますか？",
+       "いいえ、今後もありません。ストレスと毎晩の充電は無料です。一日を通したバッテリー、その推移と履歴は、買い切りの Vela Pro で使えます。"),
+      ("データはどこに保存されますか？",
+       "Vela が読み取る健康データは、あなたの Apple Watch の中にとどまります。あなたのプライベートな iCloud に送られるのは Vela が計算した結果だけで、ほかの時計でも見られるようにするためです。Vela はサーバーを持っておらず、設定 → データを削除 からすべて削除できます。詳しくは<a href=\"{privacy}\">プライバシーポリシー</a>をご覧ください。"),
+      ("医療機器ですか？",
+       "いいえ。Vela はウェルネスアプリです。あなたの HRV をあなた自身の平均と比べますが、病気の診断や治療は行いません。気になることがあれば、医療専門家にご相談ください（<a href=\"{faq}\">詳しくはこちら</a>）。"),
+    ],
+    "faq_more": "そのほかの質問はサポートへ",
+    "card_h": "Apple Watch 用 Vela",
+    "foot_heads": ("Vela", "ヘルプ", "法的情報"),
+  },
 }
+assert set(_REDESIGN) == set(ORDER), set(ORDER) ^ set(_REDESIGN)
 for _code, _r in _REDESIGN.items():
+    assert len(_r["faq"]) == len(_REDESIGN["es"]["faq"]), _code
+    assert set(_r) == set(_REDESIGN["es"]), (_code, set(_r) ^ set(_REDESIGN["es"]))
     L[_code]["landing"]["redesign"] = _r
 
 def main():

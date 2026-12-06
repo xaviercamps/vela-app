@@ -222,8 +222,6 @@
   .legend .l-samples{ background:var(--violet); }
   .legend .l-base{ background:var(--teal); box-shadow:0 0 6px var(--teal); }
   .legend .l-dot{ width:10px; height:10px; border-radius:50%; background:var(--text-1); }
-  .baseline-figure{ border-radius:28px; padding:32px 28px; background:var(--card); box-shadow:inset 0 0 0 1px var(--edge); }
-  .baseline-figure svg{ width:100%; height:auto; display:block; }
 
   /* ---------- FEATURE PANELS ---------- */
   .panel{
@@ -397,10 +395,11 @@
     <img src="/assets/icon-1024.png" alt="">
     vela
   </a>
-  <nav class="pill" aria-label="vela">
+  <nav class="pill" aria-label="Vela">
       <a href="#battery">Bateria</a>
       <a href="#stress">Estresa</a>
       <a href="#pricing">Prezioa</a>
+      <a href="#faq">Galderak</a>
   </nav>
   <a class="cta-pill" href="https://apps.apple.com/app/vela-hrv/id6762096428" target="_blank" rel="noopener">Deskargatu</a>
  </div>
@@ -420,12 +419,14 @@
             <img class="badge-appstore" src="/assets/app-store-badge-white.svg" alt="Deskargatu App Store-n">
           </a>
           <ul class="chips">
-
+          <li class="chip">Harpidetzarik gabe</li>
+          <li class="chip">Erlojuan kalkulatua</li>
+          <li class="chip">12 hizkuntza</li>
           </ul>
         </div>
       </div>
     </div>
-    <div class="hero-stage" aria-hidden="true">
+    <div class="hero-stage" role="img" aria-label="Hiru Apple Watch Ultra Velarekin: erdian, eguneko bateria-kurba; alboetan, estres-maila eta gaueko karga.">
           <img class="w-l" src="/assets/tour-score-eu.webp" alt="" width="1200" height="1200" loading="lazy" decoding="async">
           <img class="w-c" src="/assets/tour-curve-eu.webp" alt="" width="1200" height="1200" fetchpriority="high" decoding="async">
           <img class="w-r" src="/assets/tour-charge-eu.webp" alt="" width="1200" height="1200" loading="lazy" decoding="async">
@@ -449,20 +450,38 @@
         <h2>25&nbsp;ms-ko HRV altua izan daiteke zuretzat eta baxua beste norbaitentzat.</h2>
         <p>HRV asko aldatzen da pertsonen artean. Populazio-atalase batek denak berdin tratatzen ditu — eta horregatik huts egiten du ia beti. Velak zure oinarri-lerro propioa eraikitzen du zure benetako historialetik abiatuta: dagoeneko HRV daturik baduzu Apple Watch-en, lehen egunetik has daiteke; berria bazara, 7-14 egun behar ditu finkatzeko. Eta bientzat balio du: zure estresa zure ohiko HRVaren aurka neurtzen da, eta gau batek kargatzen dizuna ere bai.</p>
       </div>
-      <div class="baseline-figure" data-reveal>
-        <svg viewBox="0 0 800 180" preserveAspectRatio="none" aria-hidden="true">
-          <line x1="0" y1="70" x2="800" y2="70" stroke="rgba(245,248,252,0.28)" stroke-width="1.5" stroke-dasharray="6 7"/>
-          <path d="M0,120 C40,60 80,150 120,90 C160,40 200,140 240,100 C280,50 320,130 360,80 C400,110 440,55 480,120 C520,70 560,150 600,90 C640,50 680,130 720,95 C750,75 780,110 800,90"
-                fill="none" stroke="var(--violet)" stroke-width="2" opacity="0.75"/>
-          <path d="M0,95 C60,88 120,100 180,92 C240,85 300,96 360,90 C420,86 480,93 540,88 C600,85 660,90 720,87 C750,86 780,88 800,87"
-                fill="none" stroke="#3DCFCF" stroke-width="2.5" style="filter:drop-shadow(0 0 6px rgba(61,207,207,0.55))"/>
+      <figure class="demo" data-demo data-who="you" data-reveal>
+        <div class="seg" role="group" aria-label="HRV irakurketa bera, bi oinarri-lerroren aurka neurtuta">
+          <button type="button" data-who="you" aria-pressed="true" data-note="Zuretzat, 25 ms zure batez bestekoaren gainetik dago: Velak estres baxu gisa markatzen du.">Zu</button>
+          <button type="button" data-who="other" aria-pressed="false" data-note="Beste pertsona batentzat, 25 ms horiek bere batez bestekoaren oso azpitik daude: Velak estres altu gisa markatzen du.">Beste pertsona bat</button>
+        </div>
+        <svg viewBox="0 0 640 270" aria-hidden="true">
+          <g class="axis">
+            <line x1="48" y1="211.7" x2="624" y2="211.7" stroke="rgba(245,248,252,0.06)"/>
+            <line x1="48" y1="135" x2="624" y2="135" stroke="rgba(245,248,252,0.06)"/>
+            <line x1="48" y1="58.3" x2="624" y2="58.3" stroke="rgba(245,248,252,0.06)"/>
+            <text x="40" y="215" text-anchor="end">20 ms</text>
+            <text x="40" y="139" text-anchor="end">40 ms</text>
+            <text x="40" y="62" text-anchor="end">60 ms</text>
+          </g>
+          <line x1="48" y1="150.3" x2="624" y2="150.3" stroke="rgba(245,248,252,0.34)" stroke-width="1.5" stroke-dasharray="6 7"/>
+          <g class="person">
+            <rect x="48" y="-15" width="576" height="30" fill="rgba(61,207,207,0.08)"/>
+            <path d="M48,6 C90,-16 130,18 170,-4 C210,-20 250,12 290,-2 C330,-18 370,16 410,0 C450,-14 490,14 530,-6 C560,-18 600,6 624,-2"
+                  fill="none" stroke="var(--violet)" stroke-width="2" opacity="0.8"/>
+            <line x1="48" y1="0" x2="624" y2="0" stroke="var(--teal)" stroke-width="2.5" style="filter:drop-shadow(0 0 6px rgba(61,207,207,0.6))"/>
+          </g>
+          <line x1="560" y1="192.5" x2="560" y2="250" stroke="rgba(245,248,252,0.18)" stroke-dasharray="2 4"/>
+          <circle class="dot" cx="560" cy="192.5" r="8" stroke="var(--bg-deep)" stroke-width="3" fill="var(--teal)"/>
+          <text class="reading-label" x="560" y="270" text-anchor="middle">Gaur: 25 ms</text>
         </svg>
+        <p class="demo-note" aria-live="polite">Zuretzat, 25 ms zure batez bestekoaren gainetik dago: Velak estres baxu gisa markatzen du.</p>
         <div class="legend">
           <span><i class="l-pop"></i>Populazioaren atalase generikoa</span>
           <span><i class="l-samples"></i>Banakako laginak</span>
-          <span><i class="l-base"></i>Zure oinarri-lerro pertsonala</span>
+          <span><i class="l-base"></i>Oinarri-lerro pertsonala</span>
         </div>
-      </div>
+      </figure>
     </div>
   </section>
 
@@ -608,6 +627,50 @@
     </div>
   </section>
 
+  <section class="sec" id="faq">
+    <div class="wrap faq">
+      <div data-reveal>
+        <p class="eyebrow">Galderak</p>
+        <h2 class="faq-h2">Deskargatu aurretik.</h2>
+        <div class="qa-list">
+          <div class="qa">
+            <h3>iPhonean aplikaziorik behar dut?</h3>
+            <p>Ez. Vela Apple Watch-erako aplikazioa baino ez da: zure datuak irakurtzen ditu, kalkuluak egiten ditu eta dena erlojuan erakusten dizu. App Store-tik instalatzen duzu, erlojuan edo iPhonean.</p>
+          </div>
+          <div class="qa">
+            <h3>Zein Apple Watch behar dut?</h3>
+            <p>watchOS 26 edo berriagoa duen bat. Velak erlojuak egunean zehar berez erregistratzen duen bihotz-maiztasunaren aldakortasuna erabiltzen du; beraz, ez duzu ezer neurtu behar.</p>
+          </div>
+          <div class="qa">
+            <h3>Zenbat behar du funtzionatzeko?</h3>
+            <p>Zure Apple Watch-ak HRV daturik badu, lehen egunetik. Bestela, zure oinarri-lerroak 7 eta 14 egun artean behar ditu finkatzeko, eta Velak zenbat falta den esaten dizu.</p>
+          </div>
+          <div class="qa">
+            <h3>Harpidetzarik ba al dago?</h3>
+            <p>Ez, eta ez da egongo. Estresa eta gau bakoitzeko karga doakoak dira. Egun osoko Bateria, haren kurba eta historia Vela Pro dira, erosketa bakarra.</p>
+          </div>
+          <div class="qa">
+            <h3>Non gordetzen dira nire datuak?</h3>
+            <p>Velak irakurtzen dituen osasun-datuak zure Apple Watch-ean geratzen dira. Zure iCloud pribatura kalkulatzen dituen emaitzak baino ez doaz, beste erlojuetan ere ikus ditzazun. Velak ez du zerbitzaririk, eta dena ezaba dezakezu Ezarpenak → Ezabatu nire datuak atalean. Xehetasunak <a href="/eu/privacy/">pribatutasun-politikan</a> daude.</p>
+          </div>
+          <div class="qa">
+            <h3>Gailu medikoa da?</h3>
+            <p>Ez. Vela ongizate-aplikazio bat da: zure HRV zure batez bestekoarekin alderatzen du, baina ez du gaixotasunik diagnostikatzen ez tratatzen. Ikusten duzun zerbaitek kezkatzen bazaitu, galdetu osasun-profesional bati (<a href="/eu/support/#medical">azalpen gehiago</a>).</p>
+          </div>
+        </div>
+        <a class="more" href="/eu/support/">Galdera gehiago Laguntzan →</a>
+      </div>
+      <aside class="faq-card" data-reveal>
+        <img class="icon" src="/assets/icon-1024.png" alt="" width="60" height="60" loading="lazy">
+        <h3>Vela Apple Watch-erako</h3>
+        <p>Vela doakoa da App Store-n Apple Watch-erako, eta Vela Pro erosketa bakarra da.</p>
+        <a class="badge-link" href="https://apps.apple.com/app/vela-hrv/id6762096428" target="_blank" rel="noopener">
+          <img class="badge-appstore" src="/assets/app-store-badge-white.svg" alt="Deskargatu App Store-n">
+        </a>
+      </aside>
+    </div>
+  </section>
+
   <section class="closing">
     <div class="mesh" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span></div>
     <div class="wrap" data-reveal>
@@ -634,22 +697,23 @@
         <a href="#battery">Bateria</a>
         <a href="#stress">Estresa</a>
         <a href="#pricing">Prezioa</a>
+        <a href="#faq">Galderak</a>
         <a href="/eu/changelog/">Berritasunak</a>
       </div>
       <div class="foot-col">
-        
+        <p class="foot-h">Laguntza</p>
         <a href="/eu/support/">Laguntza</a>
         <a href="mailto:xaviercampsnovi@gmail.com">Kontaktua</a>
       </div>
       <div class="foot-col">
-        
+        <p class="foot-h">Lege-informazioa</p>
         <a href="/eu/privacy/">Pribatutasuna</a>
         <a href="/eu/accessibility/">Irisgarritasuna</a>
         <a href="/eu/legal/">Lege-oharra</a>
       </div>
     </div>
     <div class="foot-bottom">
-      <span>© 2026 Vela</span>
+      <span>© 2026 Vela · Eskubide guztiak erreserbatuta</span>
       <nav class="lang-row" aria-label="Hizkuntza"><a href="/es/" hreflang="es">ES</a> · <a href="/" hreflang="en">EN</a> · <a href="/ca/" hreflang="ca">CA</a> · <span aria-current="true">EU</span> · <a href="/gl/" hreflang="gl">GL</a> · <a href="/fr/" hreflang="fr">FR</a> · <a href="/de/" hreflang="de">DE</a> · <a href="/it/" hreflang="it">IT</a> · <a href="/pt/" hreflang="pt">PT</a> · <a href="/cs/" hreflang="cs">CS</a> · <a href="/el/" hreflang="el">EL</a> · <a href="/ja/" hreflang="ja">JA</a></nav>
     </div>
   </div>
