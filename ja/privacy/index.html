@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Vela HRV — プライバシーポリシー</title>
-<meta name="description" content="Vela は個人データを外部サーバーで収集・送信・保存することは一切ありません。すべてはあなたのデバイスとプライベートな iCloud にとどまります。">
+<meta name="description" content="Vela はサーバーを持たず、個人データを一切収集しません。Vela が読み取る健康データは Apple Watch の中にとどまり、プライベートな iCloud に送られるのは Vela が算出した結果だけです。">
 <link rel="canonical" href="https://velahrv.com/ja/privacy/">
 <link rel="alternate" hreflang="es" href="https://velahrv.com/es/privacy/">
 <link rel="alternate" hreflang="en" href="https://velahrv.com/privacy/">
@@ -23,7 +23,7 @@
 <meta property="og:site_name" content="Vela HRV">
 <meta property="og:url" content="https://velahrv.com/ja/privacy/">
 <meta property="og:title" content="Vela HRV — プライバシーポリシー">
-<meta property="og:description" content="Vela は個人データを外部サーバーで収集・送信・保存することは一切ありません。すべてはあなたのデバイスとプライベートな iCloud にとどまります。">
+<meta property="og:description" content="Vela はサーバーを持たず、個人データを一切収集しません。Vela が読み取る健康データは Apple Watch の中にとどまり、プライベートな iCloud に送られるのは Vela が算出した結果だけです。">
 <meta property="og:image" content="https://velahrv.com/assets/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -41,7 +41,7 @@
 <meta property="og:locale:alternate" content="el_GR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Vela HRV — プライバシーポリシー">
-<meta name="twitter:description" content="Vela は個人データを外部サーバーで収集・送信・保存することは一切ありません。すべてはあなたのデバイスとプライベートな iCloud にとどまります。">
+<meta name="twitter:description" content="Vela はサーバーを持たず、個人データを一切収集しません。Vela が読み取る健康データは Apple Watch の中にとどまり、プライベートな iCloud に送られるのは Vela が算出した結果だけです。">
 <meta name="twitter:image" content="https://velahrv.com/assets/og-image.png">
   <link rel="icon" href="/assets/icon-1024.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -214,11 +214,11 @@
     <header>
       <a class="back-link" href="/ja/support/">← サポートに戻る</a>
       <h1 class="page-title">プライバシーポリシー</h1>
-      <p class="page-meta">最終更新：2026年11月</p>
+      <p class="page-meta">最終更新：2026年12月</p>
     </header>
 
     <div class="highlight-card fade-in">
-      <p>Vela は個人データを外部サーバーで収集・送信・保存することは一切ありません。すべてはあなたのデバイスとプライベートな iCloud にとどまります。</p>
+      <p>Vela はサーバーを持たず、個人データを一切収集しません。Vela が読み取る健康データは Apple Watch の中にとどまり、プライベートな iCloud に送られるのは Vela が算出した結果だけです。</p>
     </div>
 
     <div class="divider"></div>
@@ -226,25 +226,37 @@
     <div class="fade-in">
       <section>
         <h2>Vela が使用するデータ</h2>
-        <p>Vela は Apple HealthKit のデータを読み取り専用で利用します。心拍変動（HRV）からあなた個人のストレススコアを、睡眠・歩数・アクティブエネルギー・ワークアウト・心拍数・安静時心拍数からバッテリー（睡眠でどれだけ充電され、日中に何で消費されたか）を算出します。これらのデータはすでに Apple Watch によって自動的に収集されています。Vela が HealthKit に書き込むことはありません。</p><p>Vela は算出した測定値も保存します。ストレススコアの履歴、あなた個人の HRV ベースライン、ベースラインの算出に使われる HRV の生サンプル、そしてバッテリーのレベルです。</p>
+        <p>Vela は Apple HealthKit のデータを読み取り専用で利用します。心拍変動（HRV）からあなた個人のストレススコアと HRV の傾向を、睡眠・歩数・アクティブエネルギー・ワークアウト・心拍数・安静時心拍数からバッテリー（睡眠でどれだけ充電され、日中に何で消費されたか）を算出します。これらのデータはすでに Apple Watch によって自動的に収集されています。Vela が HealthKit に書き込むことはありません。</p>
       </section>
     </div>
     <div class="fade-in">
       <section>
-        <h2>データの保存場所</h2>
-        <p>すべてのデータは Apple Watch にローカルで保存され、Apple の CloudKit フレームワークを使ってあなた自身の iCloud アカウントを通じてプライベートに同期されます。Vela はサーバーを持ちません。Vela が所有・運用するシステムをデータが通過することは一切ありません。</p><p>あなたのデータにアクセスできるのはあなただけです。私たちも第三者もアクセスできません。</p>
+        <h2>Vela が保存するデータと保存場所</h2>
+        <p>Apple Watch の中だけに保存するもの：直近15日間の HRV サンプルのコピーと、直近120日間の1日ごとの平均値（Vela はこれを使ってあなた個人のベースラインと HRV の傾向を算出します）、そしてそのベースライン。これらは同期されず、サンプルのコピーはバックアップの対象外です。また、文字盤のコンプリケーション用に、当日のスコアとバッテリーも Apple Watch に保存します。</p><p>プライベートな iCloud に保存するもの（ほかの Apple Watch でも見られるようにするため）：Vela が算出した結果、つまりストレススコアの履歴（各測定の時刻と信頼度を含む）、バッテリーのレベル、週ごとの分析です。HealthKit のデータは含まれません。同期には Apple の CloudKit を使い、あなたのアカウントのプライベートデータベースに保存されます。</p><p>Vela はサーバーを持ちません。Vela が所有・運用するシステムをデータが通過することは一切ありません。あなたのデータにアクセスできるのはあなただけです。私たちも第三者もアクセスできません。</p>
+      </section>
+    </div>
+    <div class="fade-in">
+      <section>
+        <h2>保存期間</h2>
+        <p>Apple Watch の HRV サンプルは15日後に、1日ごとの平均値は120日後に破棄されます。ストレスの履歴は1年経つと自動的に削除されます。バッテリーのレベルと週ごとの分析は、あなたが削除するまで保存されます。</p>
+      </section>
+    </div>
+    <div class="fade-in">
+      <section>
+        <h2>データの削除方法</h2>
+        <p>アプリの「設定」→「データを削除」から：この Apple Watch、iCloud、ほかの Apple Watch から、ストレスとバッテリーの履歴、週ごとの分析を削除し、HRV サンプルのコピーとベースラインも削除します。「ヘルスケア」App のデータには影響しません。削除後は、「最初からやり直す」をタップするまで Vela は算出を停止します。</p><p>iPhone から：iCloud アカウントの設定のストレージの項目に、Vela は「watchkitapp」として表示されます。そこから iCloud に保存されたデータを削除できます。</p><p>Vela をアンインストールすると、Apple Watch に保存されたデータはアプリと一緒に削除されますが、iCloud のデータは上記のいずれかの方法で削除するまで残ります。</p><p>Vela による「ヘルスケア」データへのアクセスは、iPhone または Apple Watch の「ヘルスケア」のプライバシー設定からいつでも取り消せます。</p>
       </section>
     </div>
     <div class="fade-in">
       <section>
         <h2>第三者</h2>
-        <p>Vela はいかなるデータも第三者と共有しません。分析サービス、広告 SDK、外部のトラッキングツールは一切使用していません。</p>
+        <p>Vela はいかなるデータも第三者と共有しません。分析サービス、広告 SDK、外部のトラッキングツールは一切使用していません。</p><p>iPhone で App デベロッパとの解析データの共有に同意している場合、Apple から匿名のクラッシュレポートと利用統計が届くことがあります。これらは Apple が管理しており、あなたの健康データは含まれません。</p>
       </section>
     </div>
     <div class="fade-in">
       <section>
         <h2>健康データ</h2>
-        <p>Vela が健康データにアクセスするのは、中核機能であるストレスレベルとバッテリーの測定と記録を提供するためだけです。健康データが広告に使われたり、いかなる相手にも販売されたりすることはありません。</p>
+        <p>Vela が健康データを使うのは、ストレスレベル、HRV の傾向、バッテリーという機能を提供するためだけです。健康データが広告に使われたり、販売されたり、誰かと共有されたりすることはありません。Vela はウェルネスアプリであり、医療機器ではありません。</p>
       </section>
     </div>
     <div class="fade-in">
@@ -262,7 +274,7 @@
     <div class="fade-in">
       <section>
         <h2>本ポリシーの変更</h2>
-        <p>本プライバシーポリシーが変更された場合、更新版が新しい日付とともにこの URL で公開されます。変更後もアプリを継続して使用することは、更新されたポリシーへの同意とみなされます。</p>
+        <p>このプライバシーポリシーを変更する場合は、更新版を日付とともにこの URL で公開します。</p>
       </section>
     </div>
     <div class="fade-in">
