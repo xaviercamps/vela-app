@@ -1394,7 +1394,7 @@ L["es"] = {
   "privacy": {
     "title_tag": "Vela HRV — Política de Privacidad", "title": "Política de Privacidad",
     "updated": "Última actualización: diciembre 2026",
-    "highlight": "Vela no tiene servidores y no recopila ningún dato personal. Tus datos de salud no salen de tu Apple Watch, y a tu iCloud privado solo van los resultados que calcula Vela.",
+    "highlight": "Vela no tiene servidores y no recopila ningún dato personal. Los datos de salud que lee se quedan en tu Apple Watch, y a tu iCloud privado solo van los resultados que calcula.",
     "sections": [
       ("Qué datos utiliza Vela", [
         "Vela lee datos de Apple HealthKit, solo en modo lectura: la variabilidad de frecuencia cardíaca (HRV) para calcular tu score de estrés personal y la tendencia de tu HRV, y el sueño, los pasos, la energía activa, los entrenos, la frecuencia cardíaca y la frecuencia cardíaca en reposo para calcular tu Batería: cuánto la carga el sueño y qué la gasta durante el día. Estos datos ya los recoge automáticamente tu Apple Watch. Vela nunca escribe en HealthKit."]),
@@ -1505,7 +1505,7 @@ L["en"] = {
   "privacy": {
     "title_tag": "Vela HRV — Privacy Policy", "title": "Privacy Policy",
     "updated": "Last updated: December 2026",
-    "highlight": "Vela has no servers and collects no personal data. Your health data never leaves your Apple Watch, and only the results Vela calculates go to your private iCloud.",
+    "highlight": "Vela has no servers and collects no personal data. The health data it reads stays on your Apple Watch, and only the results it calculates go to your private iCloud.",
     "sections": [
       ("What data Vela uses", [
         "Vela reads data from Apple HealthKit, read-only: heart rate variability (HRV) to calculate your personal stress score and your HRV trend, and sleep, steps, active energy, workouts, heart rate and resting heart rate to calculate your Battery — how much sleep charges it and what drains it during the day. Your Apple Watch already collects this data automatically. Vela never writes to HealthKit."]),
@@ -1616,7 +1616,7 @@ L["ca"] = {
   "privacy": {
     "title_tag": "Vela HRV — Política de privadesa", "title": "Política de privadesa",
     "updated": "Última actualització: desembre 2026",
-    "highlight": "Vela no té servidors i no recull cap dada personal. Les teves dades de salut no surten del teu Apple Watch, i al teu iCloud privat només hi van els resultats que calcula Vela.",
+    "highlight": "Vela no té servidors i no recull cap dada personal. Les dades de salut que llegeix es queden al teu Apple Watch, i al teu iCloud privat només hi van els resultats que calcula.",
     "sections": [
       ("Quines dades fa servir Vela", [
         "Vela llegeix dades d'Apple HealthKit, només en mode lectura: la variabilitat de la freqüència cardíaca (HRV) per calcular el teu score d'estrès personal i la tendència de la teva HRV, i la son, els passos, l'energia activa, els entrenaments, la freqüència cardíaca i la freqüència cardíaca en repòs per calcular la teva Bateria — quant la carrega la son i què la gasta durant el dia. Aquestes dades ja les recull automàticament el teu Apple Watch. Vela mai no escriu a HealthKit."]),
@@ -1727,7 +1727,7 @@ L["eu"] = {
   "privacy": {
     "title_tag": "Vela HRV — Pribatutasun-politika", "title": "Pribatutasun-politika",
     "updated": "Azken eguneratzea: 2026ko abendua",
-    "highlight": "Velak ez du zerbitzaririk eta ez du datu pertsonalik biltzen. Zure osasun-datuak ez dira zure Apple Watch-etik ateratzen, eta zure iCloud pribatura Velak kalkulatzen dituen emaitzak bakarrik joaten dira.",
+    "highlight": "Velak ez du zerbitzaririk eta ez du datu pertsonalik biltzen. Irakurtzen dituen osasun-datuak zure Apple Watch-ean geratzen dira, eta zure iCloud pribatura kalkulatzen dituen emaitzak bakarrik joaten dira.",
     "sections": [
       ("Zein datu erabiltzen ditu Velak", [
         "Velak Apple HealthKit-eko datuak irakurtzen ditu, irakurtzeko moduan soilik: bihotz-maiztasunaren aldakortasuna (HRV) zure estres-puntuazio pertsonala eta zure HRVaren joera kalkulatzeko, eta loa, urratsak, energia aktiboa, entrenamenduak, bihotz-maiztasuna eta atseden-egoerako bihotz-maiztasuna zure Bateria kalkulatzeko — loak zenbat kargatzen duen eta egunean zehar zerk husten duen. Datu horiek zure Apple Watch-ak automatikoki biltzen ditu dagoeneko. Velak ez du inoiz HealthKit-en idazten."]),
@@ -1838,7 +1838,7 @@ L["gl"] = {
   "privacy": {
     "title_tag": "Vela HRV — Política de privacidade", "title": "Política de privacidade",
     "updated": "Última actualización: decembro 2026",
-    "highlight": "Vela non ten servidores e non recolle ningún dato persoal. Os teus datos de saúde non saen do teu Apple Watch, e ao teu iCloud privado só van os resultados que calcula Vela.",
+    "highlight": "Vela non ten servidores e non recolle ningún dato persoal. Os datos de saúde que le quedan no teu Apple Watch, e ao teu iCloud privado só van os resultados que calcula.",
     "sections": [
       ("Que datos usa Vela", [
         "Vela le datos de Apple HealthKit, só en modo lectura: a variabilidade da frecuencia cardíaca (HRV) para calcular a túa puntuación de estrés persoal e a tendencia do teu HRV, e o sono, os pasos, a enerxía activa, os adestramentos, a frecuencia cardíaca e a frecuencia cardíaca en repouso para calcular a túa Batería — canto a carga o sono e que a gasta durante o día. Estes datos xa os recolle automaticamente o teu Apple Watch. Vela nunca escribe en HealthKit."]),
@@ -1949,7 +1949,7 @@ L["fr"] = {
   "privacy": {
     "title_tag": "Vela HRV — Politique de confidentialité", "title": "Politique de confidentialité",
     "updated": "Dernière mise à jour : décembre 2026",
-    "highlight": "Vela n'a pas de serveurs et ne collecte aucune donnée personnelle. Vos données de santé ne quittent pas votre Apple Watch, et seuls les résultats calculés par Vela vont dans votre iCloud privé.",
+    "highlight": "Vela n'a pas de serveurs et ne collecte aucune donnée personnelle. Les données de santé qu'elle lit restent sur votre Apple Watch, et seuls les résultats qu'elle calcule vont dans votre iCloud privé.",
     "sections": [
       ("Quelles données Vela utilise", [
         "Vela lit des données d'Apple HealthKit, en lecture seule : la variabilité de la fréquence cardiaque (VFC) pour calculer votre score de stress personnel et la tendance de votre VFC, ainsi que le sommeil, les pas, l'énergie active, les séances d'entraînement, la fréquence cardiaque et la fréquence cardiaque au repos pour calculer votre Batterie — ce que le sommeil recharge et ce qui la vide au fil de la journée. Ces données sont déjà collectées automatiquement par votre Apple Watch. Vela n'écrit jamais dans HealthKit."]),
@@ -2060,7 +2060,7 @@ L["de"] = {
   "privacy": {
     "title_tag": "Vela HRV — Datenschutzerklärung", "title": "Datenschutzerklärung",
     "updated": "Zuletzt aktualisiert: Dezember 2026",
-    "highlight": "Vela hat keine Server und erhebt keinerlei personenbezogene Daten. Deine Gesundheitsdaten verlassen deine Apple Watch nicht, und in deine private iCloud gehen nur die Ergebnisse, die Vela berechnet.",
+    "highlight": "Vela hat keine Server und erhebt keinerlei personenbezogene Daten. Die Gesundheitsdaten, die Vela liest, bleiben auf deiner Apple Watch, und in deine private iCloud gehen nur die Ergebnisse, die Vela berechnet.",
     "sections": [
       ("Welche Daten Vela nutzt", [
         "Vela liest Daten aus Apple HealthKit, ausschließlich lesend: die Herzfrequenzvariabilität (HRV), um deinen persönlichen Stress-Score und den Trend deiner HRV zu berechnen, sowie Schlaf, Schritte, aktive Energie, Trainings, Herzfrequenz und Ruheherzfrequenz, um deine Batterie zu berechnen — wie viel der Schlaf auflädt und was sie im Laufe des Tages verbraucht. Diese Daten erfasst deine Apple Watch bereits automatisch. Vela schreibt nie in HealthKit."]),
@@ -2171,7 +2171,7 @@ L["it"] = {
   "privacy": {
     "title_tag": "Vela HRV — Informativa sulla privacy", "title": "Informativa sulla privacy",
     "updated": "Ultimo aggiornamento: dicembre 2026",
-    "highlight": "Vela non ha server e non raccoglie alcun dato personale. I tuoi dati sanitari non escono dal tuo Apple Watch, e nel tuo iCloud privato vanno solo i risultati che calcola Vela.",
+    "highlight": "Vela non ha server e non raccoglie alcun dato personale. I dati sanitari che legge restano sul tuo Apple Watch, e nel tuo iCloud privato vanno solo i risultati che calcola.",
     "sections": [
       ("Quali dati usa Vela", [
         "Vela legge dati da Apple HealthKit, in sola lettura: la variabilità della frequenza cardiaca (HRV) per calcolare il tuo punteggio di stress personale e l'andamento della tua HRV, e il sonno, i passi, l'energia attiva, gli allenamenti, la frequenza cardiaca e la frequenza cardiaca a riposo per calcolare la tua Batteria — quanto la ricarica il sonno e cosa la consuma durante il giorno. Questi dati vengono già raccolti automaticamente dal tuo Apple Watch. Vela non scrive mai in HealthKit."]),
@@ -2282,7 +2282,7 @@ L["pt"] = {
   "privacy": {
     "title_tag": "Vela HRV — Política de privacidade", "title": "Política de privacidade",
     "updated": "Última atualização: dezembro de 2026",
-    "highlight": "A Vela não tem servidores e não recolhe quaisquer dados pessoais. Os seus dados de saúde não saem do seu Apple Watch, e para o seu iCloud privado só vão os resultados que a Vela calcula.",
+    "highlight": "A Vela não tem servidores e não recolhe quaisquer dados pessoais. Os dados de saúde que lê ficam no seu Apple Watch, e para o seu iCloud privado só vão os resultados que calcula.",
     "sections": [
       ("Que dados usa a Vela", [
         "A Vela lê dados do Apple HealthKit, apenas em modo de leitura: a variabilidade da frequência cardíaca (HRV) para calcular a sua pontuação de stress pessoal e a tendência da sua HRV, e o sono, os passos, a energia ativa, os treinos, a frequência cardíaca e a frequência cardíaca em repouso para calcular a sua Bateria — quanto o sono a carrega e o que a gasta ao longo do dia. Estes dados já são recolhidos automaticamente pelo seu Apple Watch. A Vela nunca escreve no HealthKit."]),
@@ -2393,7 +2393,7 @@ L["cs"] = {
   "privacy": {
     "title_tag": "Vela HRV — Zásady ochrany soukromí", "title": "Zásady ochrany soukromí",
     "updated": "Poslední aktualizace: prosinec 2026",
-    "highlight": "Vela nemá žádné servery a neshromažďuje žádné osobní údaje. Vaše zdravotní data neopouštějí vaše Apple Watch a do vašeho soukromého iCloudu jdou jen výsledky, které Vela spočítá.",
+    "highlight": "Vela nemá žádné servery a neshromažďuje žádné osobní údaje. Zdravotní data, která čte, zůstávají ve vašich Apple Watch a do vašeho soukromého iCloudu jdou jen výsledky, které spočítá.",
     "sections": [
       ("Jaká data Vela používá", [
         "Vela čte data z Apple HealthKitu, pouze pro čtení: variabilitu srdečního tepu (HRV), aby spočítala vaše osobní skóre stresu a trend vaší HRV, a spánek, kroky, aktivní energii, tréninky, srdeční tep a klidový srdeční tep, aby spočítala vaši Baterii — kolik ji nabije spánek a co ji během dne vybíjí. Tato data už vaše Apple Watch shromažďují automaticky. Vela do HealthKitu nikdy nezapisuje."]),
@@ -2504,7 +2504,7 @@ L["el"] = {
   "privacy": {
     "title_tag": "Vela HRV — Πολιτική απορρήτου", "title": "Πολιτική απορρήτου",
     "updated": "Τελευταία ενημέρωση: Δεκέμβριος 2026",
-    "highlight": "Το Vela δεν έχει διακομιστές και δεν συλλέγει κανένα προσωπικό δεδομένο. Τα δεδομένα υγείας σας δεν φεύγουν από το Apple Watch σας, και στο ιδιωτικό σας iCloud πηγαίνουν μόνο τα αποτελέσματα που υπολογίζει το Vela.",
+    "highlight": "Το Vela δεν έχει διακομιστές και δεν συλλέγει κανένα προσωπικό δεδομένο. Τα δεδομένα υγείας που διαβάζει μένουν στο Apple Watch σας, και στο ιδιωτικό σας iCloud πηγαίνουν μόνο τα αποτελέσματα που υπολογίζει.",
     "sections": [
       ("Ποια δεδομένα χρησιμοποιεί το Vela", [
         "Το Vela διαβάζει δεδομένα από το Apple HealthKit, μόνο για ανάγνωση: τη μεταβλητότητα καρδιακού ρυθμού (HRV) για να υπολογίσει το προσωπικό σας σκορ άγχους και την τάση της HRV σας, καθώς και τον ύπνο, τα βήματα, την ενεργή ενέργεια, τις προπονήσεις, τον καρδιακό ρυθμό και τον καρδιακό ρυθμό ηρεμίας για να υπολογίσει την Μπαταρία σας — πόσο τη φορτίζει ο ύπνος και τι την αδειάζει μέσα στη μέρα. Αυτά τα δεδομένα συλλέγονται ήδη αυτόματα από το Apple Watch σας. Το Vela δεν γράφει ποτέ στο HealthKit."]),
@@ -2615,7 +2615,7 @@ L["ja"] = {
   "privacy": {
     "title_tag": "Vela HRV — プライバシーポリシー", "title": "プライバシーポリシー",
     "updated": "最終更新：2026年12月",
-    "highlight": "Vela はサーバーを持たず、個人データを一切収集しません。あなたの健康データが Apple Watch の外に出ることはなく、プライベートな iCloud に送られるのは Vela が算出した結果だけです。",
+    "highlight": "Vela はサーバーを持たず、個人データを一切収集しません。Vela が読み取る健康データは Apple Watch の中にとどまり、プライベートな iCloud に送られるのは Vela が算出した結果だけです。",
     "sections": [
       ("Vela が使用するデータ", [
         "Vela は Apple HealthKit のデータを読み取り専用で利用します。心拍変動（HRV）からあなた個人のストレススコアと HRV の傾向を、睡眠・歩数・アクティブエネルギー・ワークアウト・心拍数・安静時心拍数からバッテリー（睡眠でどれだけ充電され、日中に何で消費されたか）を算出します。これらのデータはすでに Apple Watch によって自動的に収集されています。Vela が HealthKit に書き込むことはありません。"]),
