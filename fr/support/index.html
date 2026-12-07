@@ -44,9 +44,8 @@
 <meta name="twitter:description" content="Vela mesure votre niveau de stress à partir de la variabilité de la fréquence cardiaque (VFC), directement depuis votre Apple Watch. Tout le traitement se fait sur votre appareil — vos données ne quittent jamais votre Apple Watch ni votre iCloud privé.">
 <meta name="twitter:image" content="https://velahrv.com/assets/og-image.png">
   <link rel="icon" href="/assets/icon-1024.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Fraunces:ital,opsz,wght@1,9..144,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="preload" href="/assets/fonts/manrope-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/fonts/fonts.css" />
   <style>
   :root{
     --bg: #0A1628;
@@ -460,7 +459,7 @@
       <section>
         <h2>À propos de l'app</h2>
         <p>Vela mesure votre niveau de stress à partir de la variabilité de la fréquence cardiaque (VFC), directement depuis votre Apple Watch. Tout le traitement se fait sur votre appareil — vos données ne quittent jamais votre Apple Watch ni votre iCloud privé.</p>
-        <p>Pendant les premiers jours, Vela construit votre référence personnelle pour que chaque mesure ait du sens pour votre corps, et non pour une moyenne statistique.</p>
+        <p>Vela compare chaque mesure à votre propre référence, et non à une moyenne statistique, pour qu'elle ait du sens pour vous.</p>
       </section>
     </div>
 
@@ -476,13 +475,13 @@
         </div>
 
         <div class="faq-item">
-          <h3>Pourquoi faut-il quelques jours avant de voir mon score ?</h3>
-          <p>Vela doit apprendre votre VFC personnelle avant de pouvoir calculer un score pertinent. Pendant les 7 à 14 premiers jours, elle construit votre référence — ensuite, chaque mesure reflète votre état réel.</p>
+          <h3>Combien de temps avant qu'elle fonctionne ?</h3>
+          <p>Si votre Apple Watch a déjà des données de VFC, dès le premier jour. Sinon, votre référence met entre 7 et 14 jours à se stabiliser, et Vela vous dit combien de temps il reste.</p>
         </div>
 
         <div class="faq-item">
           <h3>Où sont stockées mes données ?</h3>
-          <p>Vos données se synchronisent de manière privée via votre propre iCloud. Vela n'a aucun serveur — nous n'envoyons ni ne stockons jamais vos données en dehors de votre compte.</p>
+          <p>Les données de santé que lit Vela restent sur votre Apple Watch. Seuls les résultats qu'elle calcule vont dans votre iCloud privé, pour que vous les voyiez aussi sur vos autres montres. Vela n'a pas de serveurs, et vous pouvez tout effacer depuis Réglages → Supprimer mes données. Les détails sont dans la <a href="/fr/privacy/">politique de confidentialité</a>.</p>
         </div>
 
         <div class="faq-item">

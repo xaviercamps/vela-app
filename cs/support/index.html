@@ -44,9 +44,8 @@
 <meta name="twitter:description" content="Vela měří vaši úroveň stresu pomocí variability srdečního tepu (HRV) přímo z vašich Apple Watch. Veškeré zpracování probíhá ve vašem zařízení — vaše data nikdy neopustí vaše Apple Watch ani váš soukromý iCloud.">
 <meta name="twitter:image" content="https://velahrv.com/assets/og-image.png">
   <link rel="icon" href="/assets/icon-1024.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Fraunces:ital,opsz,wght@1,9..144,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="preload" href="/assets/fonts/manrope-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/fonts/fonts.css" />
   <style>
   :root{
     --bg: #0A1628;
@@ -460,7 +459,7 @@
       <section>
         <h2>O aplikaci</h2>
         <p>Vela měří vaši úroveň stresu pomocí variability srdečního tepu (HRV) přímo z vašich Apple Watch. Veškeré zpracování probíhá ve vašem zařízení — vaše data nikdy neopustí vaše Apple Watch ani váš soukromý iCloud.</p>
-        <p>Během prvních dní si Vela vytvoří vaši osobní základní linii, aby každé měření dávalo smysl pro vaše tělo, ne pro statistický průměr.</p>
+        <p>Vela porovnává každé měření s vaší vlastní základní linií, ne se statistickým průměrem, aby pro vás dávalo smysl.</p>
       </section>
     </div>
 
@@ -476,13 +475,13 @@
         </div>
 
         <div class="faq-item">
-          <h3>Proč trvá několik dní, než se zobrazí moje skóre?</h3>
-          <p>Vela se nejdřív musí naučit vaše osobní HRV, než dokáže spočítat smysluplné skóre. Během prvních 7–14 dní si vytváří vaši základní linii — od té chvíle každé měření odráží váš skutečný stav.</p>
+          <h3>Jak dlouho trvá, než začne fungovat?</h3>
+          <p>Pokud už vaše Apple Watch mají data HRV, od prvního dne. Jinak se vaše základní linie ustálí za 7 až 14 dní a Vela vám řekne, kolik ještě zbývá.</p>
         </div>
 
         <div class="faq-item">
-          <h3>Kde jsou uložena moje data?</h3>
-          <p>Vaše data se synchronizují soukromě přes váš vlastní iCloud. Vela nemá žádné vlastní servery — vaše data nikdy neodesíláme ani neukládáme mimo váš účet.</p>
+          <h3>Kde se ukládají moje data?</h3>
+          <p>Zdravotní data, která Vela čte, zůstávají ve vašich Apple Watch. Do vašeho soukromého iCloudu jdou jen výsledky, které spočítá, abyste je viděli i na dalších hodinkách. Vela nemá žádné servery a všechno můžete smazat v Nastavení → Smazat moje data. Podrobnosti najdete v <a href="/cs/privacy/">zásadách ochrany soukromí</a>.</p>
         </div>
 
         <div class="faq-item">

@@ -44,9 +44,8 @@
 <meta name="twitter:description" content="Vela measures your stress level using heart rate variability (HRV) directly from your Apple Watch. All processing happens on your device — your data never leaves your Apple Watch or your private iCloud.">
 <meta name="twitter:image" content="https://velahrv.com/assets/og-image.png">
   <link rel="icon" href="/assets/icon-1024.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Fraunces:ital,opsz,wght@1,9..144,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="preload" href="/assets/fonts/manrope-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/fonts/fonts.css" />
   <style>
   :root{
     --bg: #0A1628;
@@ -460,7 +459,7 @@
       <section>
         <h2>About the app</h2>
         <p>Vela measures your stress level using heart rate variability (HRV) directly from your Apple Watch. All processing happens on your device — your data never leaves your Apple Watch or your private iCloud.</p>
-        <p>During the first few days, Vela builds your personal baseline so every reading makes sense for your body, not for a statistical average.</p>
+        <p>Vela compares every reading with your own baseline, not with a statistical average, so that it makes sense for you.</p>
       </section>
     </div>
 
@@ -476,13 +475,13 @@
         </div>
 
         <div class="faq-item">
-          <h3>Why does it take a few days to show my score?</h3>
-          <p>Vela needs to learn your personal HRV before it can calculate a meaningful score. During the first 7–14 days it builds your baseline — from then on, every reading reflects your actual state.</p>
+          <h3>How long until it works?</h3>
+          <p>If your Apple Watch already has HRV data, from day one. If not, your baseline takes 7 to 14 days to settle, and Vela tells you how long is left.</p>
         </div>
 
         <div class="faq-item">
           <h3>Where is my data stored?</h3>
-          <p>Your data syncs privately through your own iCloud. Vela has no servers of its own — we never send or store your data outside your account.</p>
+          <p>The health data Vela reads stays on your Apple Watch. Only the results it calculates go to your private iCloud, so you can see them on your other watches too. Vela has no servers, and you can delete it all from Settings → Delete my data. The details are in the <a href="/privacy/">privacy policy</a>.</p>
         </div>
 
         <div class="faq-item">

@@ -44,9 +44,8 @@
 <meta name="twitter:description" content="Vela mide tu nivel de estrés usando la variabilidad de la frecuencia cardíaca (HRV) directamente desde tu Apple Watch. Todo el procesamiento ocurre en tu dispositivo — tus datos no salen de tu Apple Watch ni de tu iCloud privado.">
 <meta name="twitter:image" content="https://velahrv.com/assets/og-image.png">
   <link rel="icon" href="/assets/icon-1024.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Fraunces:ital,opsz,wght@1,9..144,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="preload" href="/assets/fonts/manrope-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/fonts/fonts.css" />
   <style>
   :root{
     --bg: #0A1628;
@@ -460,7 +459,7 @@
       <section>
         <h2>Sobre la app</h2>
         <p>Vela mide tu nivel de estrés usando la variabilidad de la frecuencia cardíaca (HRV) directamente desde tu Apple Watch. Todo el procesamiento ocurre en tu dispositivo — tus datos no salen de tu Apple Watch ni de tu iCloud privado.</p>
-        <p>Durante los primeros días, Vela construye tu baseline personal para que cada lectura tenga sentido para tu cuerpo, no para una media estadística.</p>
+        <p>Vela compara cada lectura con tu propia línea base, no con una media estadística, para que tenga sentido para ti.</p>
       </section>
     </div>
 
@@ -476,13 +475,13 @@
         </div>
 
         <div class="faq-item">
-          <h3>¿Por qué tarda unos días en mostrar mi score?</h3>
-          <p>Vela necesita conocer tu HRV personal antes de calcular un score con sentido. Durante los primeros 7–14 días construye tu baseline — a partir de ahí, cada lectura refleja tu estado real.</p>
+          <h3>¿Cuánto tarda en funcionar?</h3>
+          <p>Si tu Apple Watch ya tiene datos de HRV, desde el primer día. Si no, tu línea base tarda entre 7 y 14 días en asentarse, y Vela te dice cuánto falta.</p>
         </div>
 
         <div class="faq-item">
           <h3>¿Dónde se guardan mis datos?</h3>
-          <p>Tus datos se sincronizan de forma privada a través de tu propio iCloud. Vela no tiene servidores propios — nunca enviamos ni almacenamos tus datos fuera de tu cuenta.</p>
+          <p>Los datos de salud que lee Vela se quedan en tu Apple Watch. A tu iCloud privado solo van los resultados que calcula, para que los veas también en tus otros relojes. Vela no tiene servidores, y puedes borrarlo todo desde Ajustes → Borrar mis datos. Los detalles están en la <a href="/es/privacy/">política de privacidad</a>.</p>
         </div>
 
         <div class="faq-item">

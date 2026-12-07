@@ -44,9 +44,8 @@
 <meta name="twitter:description" content="Το Vela μετρά το επίπεδο άγχους σας χρησιμοποιώντας τη μεταβλητότητα του καρδιακού ρυθμού (HRV) απευθείας από το Apple Watch σας. Όλη η επεξεργασία γίνεται στη συσκευή σας — τα δεδομένα σας δεν φεύγουν ποτέ από το Apple Watch σας ή το ιδιωτικό σας iCloud.">
 <meta name="twitter:image" content="https://velahrv.com/assets/og-image.png">
   <link rel="icon" href="/assets/icon-1024.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Fraunces:ital,opsz,wght@1,9..144,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="preload" href="/assets/fonts/manrope-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/fonts/fonts.css" />
   <style>
   :root{
     --bg: #0A1628;
@@ -460,7 +459,7 @@
       <section>
         <h2>Σχετικά με την εφαρμογή</h2>
         <p>Το Vela μετρά το επίπεδο άγχους σας χρησιμοποιώντας τη μεταβλητότητα του καρδιακού ρυθμού (HRV) απευθείας από το Apple Watch σας. Όλη η επεξεργασία γίνεται στη συσκευή σας — τα δεδομένα σας δεν φεύγουν ποτέ από το Apple Watch σας ή το ιδιωτικό σας iCloud.</p>
-        <p>Τις πρώτες ημέρες, το Vela χτίζει το προσωπικό σας baseline ώστε κάθε μέτρηση να έχει νόημα για το σώμα σας, όχι για έναν στατιστικό μέσο όρο.</p>
+        <p>Το Vela συγκρίνει κάθε μέτρηση με το δικό σας baseline, όχι με έναν στατιστικό μέσο όρο, ώστε να έχει νόημα για εσάς.</p>
       </section>
     </div>
 
@@ -476,13 +475,13 @@
         </div>
 
         <div class="faq-item">
-          <h3>Γιατί χρειάζονται μερικές ημέρες για να εμφανιστεί το σκορ μου;</h3>
-          <p>Το Vela πρέπει πρώτα να μάθει το προσωπικό σας HRV για να υπολογίσει ένα ουσιαστικό σκορ. Τις πρώτες 7–14 ημέρες χτίζει το baseline σας — από εκεί και πέρα, κάθε μέτρηση αντικατοπτρίζει την πραγματική σας κατάσταση.</p>
+          <h3>Σε πόσο καιρό λειτουργεί;</h3>
+          <p>Αν το Apple Watch σας έχει ήδη δεδομένα HRV, από την πρώτη μέρα. Αν όχι, το baseline σας χρειάζεται 7 έως 14 ημέρες για να σταθεροποιηθεί, και το Vela σας λέει πόσο μένει.</p>
         </div>
 
         <div class="faq-item">
           <h3>Πού αποθηκεύονται τα δεδομένα μου;</h3>
-          <p>Τα δεδομένα σας συγχρονίζονται ιδιωτικά μέσω του δικού σας iCloud. Το Vela δεν έχει δικούς του διακομιστές — δεν στέλνουμε ούτε αποθηκεύουμε ποτέ τα δεδομένα σας εκτός του λογαριασμού σας.</p>
+          <p>Τα δεδομένα υγείας που διαβάζει το Vela μένουν στο Apple Watch σας. Στο ιδιωτικό σας iCloud πηγαίνουν μόνο τα αποτελέσματα που υπολογίζει, για να τα βλέπετε και στα άλλα ρολόγια σας. Το Vela δεν έχει διακομιστές, και μπορείτε να τα διαγράψετε όλα από τις Ρυθμίσεις → Διαγραφή δεδομένων μου. Οι λεπτομέρειες βρίσκονται στην <a href="/el/privacy/">πολιτική απορρήτου</a>.</p>
         </div>
 
         <div class="faq-item">
