@@ -44,9 +44,8 @@
 <meta name="twitter:description" content="Vela は心拍変動（HRV）を使って、Apple Watch から直接ストレスレベルを測定します。すべての処理はデバイス上で行われ、データが Apple Watch やプライベートな iCloud の外に出ることはありません。">
 <meta name="twitter:image" content="https://velahrv.com/assets/og-image.png">
   <link rel="icon" href="/assets/icon-1024.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Fraunces:ital,opsz,wght@1,9..144,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="preload" href="/assets/fonts/manrope-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/assets/fonts/fonts.css" />
   <style>
   :root{
     --bg: #0A1628;
@@ -460,7 +459,7 @@
       <section>
         <h2>アプリについて</h2>
         <p>Vela は心拍変動（HRV）を使って、Apple Watch から直接ストレスレベルを測定します。すべての処理はデバイス上で行われ、データが Apple Watch やプライベートな iCloud の外に出ることはありません。</p>
-        <p>最初の数日間で、Vela はあなた個人のベースラインを構築します。こうして、それぞれの測定値が統計的な平均ではなく、あなたの身体にとって意味を持つようになります。</p>
+        <p>Vela は一つひとつの測定値を、統計的な平均ではなく、あなた自身のベースラインと比べます。だから、あなたにとって意味のある数字になります。</p>
       </section>
     </div>
 
@@ -476,13 +475,13 @@
         </div>
 
         <div class="faq-item">
-          <h3>スコアが表示されるまで数日かかるのはなぜですか？</h3>
-          <p>意味のあるスコアを算出するには、Vela がまずあなた個人の HRV を学習する必要があります。最初の 7〜14 日間でベースラインを構築し、それ以降は各測定値が実際の状態を反映します。</p>
+          <h3>使えるようになるまで、どのくらいかかりますか？</h3>
+          <p>Apple Watch にすでに HRV のデータがあれば、初日から使えます。ない場合は、ベースラインが落ち着くまで 7〜14 日かかり、あと何日かを Vela が知らせます。</p>
         </div>
 
         <div class="faq-item">
           <h3>データはどこに保存されますか？</h3>
-          <p>データはあなた自身の iCloud を通じてプライベートに同期されます。Vela は独自のサーバーを持たず、あなたのアカウントの外にデータを送信・保存することは一切ありません。</p>
+          <p>Vela が読み取る健康データは、あなたの Apple Watch の中にとどまります。あなたのプライベートな iCloud に送られるのは Vela が計算した結果だけで、ほかの時計でも見られるようにするためです。Vela はサーバーを持っておらず、設定 → データを削除 からすべて削除できます。詳しくは<a href="/ja/privacy/">プライバシーポリシー</a>をご覧ください。</p>
         </div>
 
         <div class="faq-item">
