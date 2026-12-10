@@ -44,8 +44,7 @@
 <meta name="twitter:description" content="Vela は心拍変動（HRV）を使って、Apple Watch から直接ストレスレベルを測定します。すべての処理はデバイス上で行われ、データが Apple Watch やプライベートな iCloud の外に出ることはありません。">
 <meta name="twitter:image" content="https://velahrv.com/assets/og-image.png">
   <link rel="icon" href="/assets/icon-1024.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/webfonts/fonts.css" />
   <style>
     :root {
       --bg: #0A1628;
@@ -166,6 +165,7 @@
       letter-spacing: 0.01em;
     }
     .faq-item p { font-size: 0.88rem; line-height: 1.65; }
+    .faq-item p a { color: var(--primary-bright); }
     .contact-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -265,7 +265,7 @@
 
         <div class="faq-item">
           <h3>データはどこに保存されますか？</h3>
-          <p>データはあなた自身の iCloud を通じてプライベートに同期されます。Vela は独自のサーバーを持たず、あなたのアカウントの外にデータを送信・保存することは一切ありません。</p>
+          <p>Vela が読み取る健康データは、あなたの Apple Watch の中にとどまります。あなたのプライベートな iCloud に送られるのは Vela が計算した結果だけで、ほかの時計でも見られるようにするためです。Vela はサーバーを持っておらず、設定 → データを削除 からすべて削除できます。詳しくは<a href="/ja/privacy/">プライバシーポリシー</a>をご覧ください。</p>
         </div>
 
         <div class="faq-item">
