@@ -269,6 +269,7 @@ SUPPORT_CSS = """    :root {
       letter-spacing: 0.01em;
     }
     .faq-item p { font-size: 0.88rem; line-height: 1.65; }
+    .faq-item p a { color: var(--primary-bright); }
     .contact-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -861,8 +862,7 @@ HEAD = """<!DOCTYPE html>
   <title>{title}</title>
 {seo}
   <link rel="icon" href="/assets/icon-1024.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/webfonts/fonts.css" />
   <style>
 {css}  </style>
 </head>
@@ -877,9 +877,7 @@ LANDING_HEAD = """<!DOCTYPE html>
 {seo}
 {jsonld}
 <link rel="icon" href="/assets/icon-1024.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Work+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/webfonts/fonts.css">
 <style>
 {css}</style>
 </head>
@@ -1386,7 +1384,7 @@ L["es"] = {
   "faq": [
     ("¿Qué Apple Watch necesito?", "Vela requiere Apple Watch con watchOS 26 o superior. Funciona como app independiente — no necesita el iPhone abierto para medir."),
     ("¿Por qué tarda unos días en mostrar mi score?", "Vela necesita conocer tu HRV personal antes de calcular un score con sentido. Durante los primeros 7–14 días construye tu baseline — a partir de ahí, cada lectura refleja tu estado real."),
-    ("¿Dónde se guardan mis datos?", "Tus datos se sincronizan de forma privada a través de tu propio iCloud. Vela no tiene servidores propios — nunca enviamos ni almacenamos tus datos fuera de tu cuenta."),
+    ("¿Dónde se guardan mis datos?", "Los datos de salud que lee Vela se quedan en tu Apple Watch. A tu iCloud privado solo van los resultados que calcula, para que los veas también en tus otros relojes. Vela no tiene servidores, y puedes borrarlo todo desde Ajustes → Borrar mis datos. Los detalles están en la <a href=\"/es/privacy/\">política de privacidad</a>."),
     ("¿Qué permisos necesita Vela?", "Vela solicita acceso de solo lectura a HealthKit: la variabilidad de frecuencia cardíaca para tu score de estrés, y el sueño, los pasos, la energía activa, los entrenos y la frecuencia cardíaca para tu Batería. Son datos que tu Apple Watch ya recoge automáticamente. Si quieres, también te pide permiso para enviarte notificaciones con los avisos de estrés. Puedes cambiar el acceso a Salud cuando quieras desde el iPhone, en la app Salud: toca tu foto de perfil y, en Privacidad, Apps → Vela."),
   ],
   "contact_h": "Contacto y soporte",
@@ -1497,7 +1495,7 @@ L["en"] = {
   "faq": [
     ("Which Apple Watch do I need?", "Vela requires Apple Watch with watchOS 26 or later. It works as a standalone app — your iPhone doesn't need to be nearby to take a measurement."),
     ("Why does it take a few days to show my score?", "Vela needs to learn your personal HRV before it can calculate a meaningful score. During the first 7–14 days it builds your baseline — from then on, every reading reflects your actual state."),
-    ("Where is my data stored?", "Your data syncs privately through your own iCloud. Vela has no servers of its own — we never send or store your data outside your account."),
+    ("Where is my data stored?", "The health data Vela reads stays on your Apple Watch. Only the results it calculates go to your private iCloud, so you can see them on your other watches too. Vela has no servers, and you can delete it all from Settings → Delete my data. The details are in the <a href=\"/privacy/\">privacy policy</a>."),
     ("What permissions does Vela need?", "Vela requests read-only access to HealthKit: heart rate variability for your stress score, and sleep, steps, active energy, workouts and heart rate for your Battery. This is data your Apple Watch already collects automatically. If you want, it also asks for permission to send you notifications for stress alerts. You can change its Health access at any time from your iPhone, in the Health app: tap your profile picture, then under Privacy, Apps → Vela."),
   ],
   "contact_h": "Contact & support",
@@ -1608,7 +1606,7 @@ L["ca"] = {
   "faq": [
     ("Quin Apple Watch necessito?", "Vela requereix un Apple Watch amb watchOS 26 o superior. Funciona com a app independent — no cal tenir l'iPhone a prop per mesurar."),
     ("Per què triga uns dies a mostrar el meu score?", "Vela necessita conèixer la teva HRV personal abans de calcular un score amb sentit. Durant els primers 7–14 dies construeix la teva línia base — a partir d'aquí, cada lectura reflecteix el teu estat real."),
-    ("On es guarden les meves dades?", "Les teves dades se sincronitzen de manera privada a través del teu propi iCloud. Vela no té servidors propis — mai enviem ni emmagatzemem les teves dades fora del teu compte."),
+    ("On es guarden les meves dades?", "Les dades de salut que llegeix Vela es queden al teu Apple Watch. Al teu iCloud privat només hi van els resultats que calcula, perquè també els vegis als teus altres rellotges. Vela no té servidors, i pots esborrar-ho tot des d'Ajustos → Esborra les meves dades. Els detalls són a la <a href=\"/ca/privacy/\">política de privadesa</a>."),
     ("Quins permisos necessita Vela?", "Vela sol·licita accés només de lectura a HealthKit: la variabilitat de la freqüència cardíaca per al teu score d'estrès, i la son, els passos, l'energia activa, els entrenaments i la freqüència cardíaca per a la teva Bateria. Són dades que el teu Apple Watch ja recull automàticament. Si vols, també et demana permís per enviar-te notificacions amb els avisos d'estrès. Pots canviar l'accés a Salut quan vulguis des de l'iPhone, a l'app Salut: toca la teva foto de perfil i, a Privadesa, Apps → Vela."),
   ],
   "contact_h": "Contacte i suport",
@@ -1719,7 +1717,7 @@ L["eu"] = {
   "faq": [
     ("Zein Apple Watch behar dut?", "Velak Apple Watch bat behar du, watchOS 26 edo berriagoarekin. Aplikazio independente gisa dabil — ez duzu iPhonea gertu izan behar neurtzeko."),
     ("Zergatik behar ditu egun batzuk nire puntuazioa erakusteko?", "Velak zure HRV pertsonala ezagutu behar du zentzuzko puntuazio bat kalkulatu aurretik. Lehen 7–14 egunetan zure oinarri-lerroa eraikitzen du — hortik aurrera, irakurketa bakoitzak zure benetako egoera islatzen du."),
-    ("Non gordetzen dira nire datuak?", "Zure datuak modu pribatuan sinkronizatzen dira zure iCloud propioaren bidez. Velak ez du zerbitzari propiorik — ez ditugu inoiz zure datuak zure kontutik kanpo bidaltzen edo gordetzen."),
+    ("Non gordetzen dira nire datuak?", "Velak irakurtzen dituen osasun-datuak zure Apple Watch-ean geratzen dira. Zure iCloud pribatura kalkulatzen dituen emaitzak baino ez doaz, beste erlojuetan ere ikus ditzazun. Velak ez du zerbitzaririk, eta dena ezaba dezakezu Ezarpenak → Ezabatu nire datuak atalean. Xehetasunak <a href=\"/eu/privacy/\">pribatutasun-politikan</a> daude."),
     ("Zein baimen behar ditu Velak?", "Velak HealthKit-erako irakurtzeko sarbidea soilik eskatzen du: bihotz-maiztasunaren aldakortasuna zure estres-puntuaziorako, eta loa, urratsak, energia aktiboa, entrenamenduak eta bihotz-maiztasuna zure Bateriarako. Zure Apple Watch-ak dagoeneko automatikoki biltzen dituen datuak dira. Nahi baduzu, estres-abisuen jakinarazpenak bidaltzeko baimena ere eskatzen dizu. Osasunerako sarbidea nahi duzunean alda dezakezu iPhone-tik, Osasuna aplikazioan: sakatu zure profileko argazkia eta, pribatutasunaren atalean, Apps → Vela."),
   ],
   "contact_h": "Kontaktua eta laguntza",
@@ -1830,7 +1828,7 @@ L["gl"] = {
   "faq": [
     ("Que Apple Watch necesito?", "Vela require un Apple Watch con watchOS 26 ou superior. Funciona como app independente — non precisa o iPhone preto para medir."),
     ("Por que tarda uns días en amosar a miña puntuación?", "Vela necesita coñecer a túa HRV persoal antes de calcular unha puntuación con sentido. Durante os primeiros 7–14 días constrúe a túa liña base — a partir de aí, cada lectura reflicte o teu estado real."),
-    ("Onde se gardan os meus datos?", "Os teus datos sincronízanse de forma privada a través do teu propio iCloud. Vela non ten servidores propios — nunca enviamos nin almacenamos os teus datos fóra da túa conta."),
+    ("Onde se gardan os meus datos?", "Os datos de saúde que le Vela quedan no teu Apple Watch. Ao teu iCloud privado só van os resultados que calcula, para que os vexas tamén nos teus outros reloxos. Vela non ten servidores, e podes borralo todo desde Axustes → Borrar os meus datos. Os detalles están na <a href=\"/gl/privacy/\">política de privacidade</a>."),
     ("Que permisos necesita Vela?", "Vela solicita acceso só de lectura a HealthKit: a variabilidade da frecuencia cardíaca para a túa puntuación de estrés, e o sono, os pasos, a enerxía activa, os adestramentos e a frecuencia cardíaca para a túa Batería. Son datos que o teu Apple Watch xa recolle automaticamente. Se queres, tamén che pide permiso para enviarche notificacións cos avisos de estrés. Podes cambiar o acceso a Saúde cando queiras desde o iPhone, na app Saúde: toca a túa foto de perfil e, en Privacidade, Apps → Vela."),
   ],
   "contact_h": "Contacto e soporte",
@@ -1941,7 +1939,7 @@ L["fr"] = {
   "faq": [
     ("De quelle Apple Watch ai-je besoin ?", "Vela nécessite une Apple Watch sous watchOS 26 ou ultérieur. Elle fonctionne de manière autonome — votre iPhone n'a pas besoin d'être à proximité pour prendre une mesure."),
     ("Pourquoi faut-il quelques jours avant de voir mon score ?", "Vela doit apprendre votre VFC personnelle avant de pouvoir calculer un score pertinent. Pendant les 7 à 14 premiers jours, elle construit votre référence — ensuite, chaque mesure reflète votre état réel."),
-    ("Où sont stockées mes données ?", "Vos données se synchronisent de manière privée via votre propre iCloud. Vela n'a aucun serveur — nous n'envoyons ni ne stockons jamais vos données en dehors de votre compte."),
+    ("Où sont stockées mes données ?", "Les données de santé que lit Vela restent sur votre Apple Watch. Seuls les résultats qu'elle calcule vont dans votre iCloud privé, pour que vous les voyiez aussi sur vos autres montres. Vela n'a pas de serveurs, et vous pouvez tout effacer depuis Réglages → Supprimer mes données. Les détails sont dans la <a href=\"/fr/privacy/\">politique de confidentialité</a>."),
     ("Quelles autorisations Vela demande-t-elle ?", "Vela demande un accès en lecture seule à HealthKit : la variabilité de la fréquence cardiaque pour votre score de stress, et le sommeil, les pas, l'énergie active, les séances d'entraînement et la fréquence cardiaque pour votre Batterie. Ce sont des données que votre Apple Watch collecte déjà automatiquement. Si vous le souhaitez, elle demande aussi l'autorisation de vous envoyer des notifications pour les alertes de stress. Vous pouvez modifier son accès à Santé à tout moment depuis l'iPhone, dans l'app Santé : touchez votre photo de profil puis, sous Confidentialité, Apps → Vela."),
   ],
   "contact_h": "Contact et assistance",
@@ -2052,7 +2050,7 @@ L["de"] = {
   "faq": [
     ("Welche Apple Watch brauche ich?", "Vela erfordert eine Apple Watch mit watchOS 26 oder neuer. Die App läuft eigenständig — dein iPhone muss für eine Messung nicht in der Nähe sein."),
     ("Warum dauert es ein paar Tage, bis mein Score erscheint?", "Vela muss zuerst deine persönliche HRV kennenlernen, um einen aussagekräftigen Score zu berechnen. In den ersten 7–14 Tagen entsteht deine Baseline — danach spiegelt jede Messung deinen tatsächlichen Zustand wider."),
-    ("Wo werden meine Daten gespeichert?", "Deine Daten werden privat über deine eigene iCloud synchronisiert. Vela hat keine eigenen Server — wir senden oder speichern deine Daten niemals außerhalb deines Accounts."),
+    ("Wo werden meine Daten gespeichert?", "Die Gesundheitsdaten, die Vela liest, bleiben auf deiner Apple Watch. In dein privates iCloud gehen nur die Ergebnisse, die Vela berechnet, damit du sie auch auf deinen anderen Uhren siehst. Vela hat keine Server, und du kannst alles unter Einstellungen → Meine Daten löschen entfernen. Die Details stehen in der <a href=\"/de/privacy/\">Datenschutzerklärung</a>."),
     ("Welche Berechtigungen braucht Vela?", "Vela bittet um reinen Lesezugriff auf HealthKit: die Herzfrequenzvariabilität für deinen Stress-Score sowie Schlaf, Schritte, aktive Energie, Trainings und Herzfrequenz für deine Batterie. Das sind Daten, die deine Apple Watch bereits automatisch erfasst. Wenn du möchtest, bittet Vela außerdem um die Erlaubnis, dir Mitteilungen für Stresshinweise zu senden. Den Zugriff auf Health kannst du jederzeit auf dem iPhone ändern, in der Health-App: Tippe auf dein Profilbild und dann unter „Datenschutz“ auf „Apps“ → Vela."),
   ],
   "contact_h": "Kontakt & Support",
@@ -2163,7 +2161,7 @@ L["it"] = {
   "faq": [
     ("Quale Apple Watch mi serve?", "Vela richiede un Apple Watch con watchOS 26 o successivo. Funziona come app indipendente — l'iPhone non deve essere nelle vicinanze per effettuare una misurazione."),
     ("Perché servono alcuni giorni prima di vedere il mio punteggio?", "Vela deve conoscere la tua HRV personale prima di calcolare un punteggio significativo. Nei primi 7–14 giorni costruisce la tua baseline — da lì in poi, ogni misurazione riflette il tuo stato reale."),
-    ("Dove sono conservati i miei dati?", "I tuoi dati si sincronizzano in modo privato tramite il tuo iCloud. Vela non ha server propri — non inviamo né conserviamo mai i tuoi dati al di fuori del tuo account."),
+    ("Dove vengono salvati i miei dati?", "I dati sulla salute che legge Vela restano sul tuo Apple Watch. Sul tuo iCloud privato vanno solo i risultati che calcola, così li vedi anche sugli altri tuoi orologi. Vela non ha server, e puoi cancellare tutto da Impostazioni → Elimina i miei dati. I dettagli sono nell'<a href=\"/it/privacy/\">informativa sulla privacy</a>."),
     ("Quali permessi richiede Vela?", "Vela richiede l'accesso in sola lettura a HealthKit: la variabilità della frequenza cardiaca per il tuo punteggio di stress, e il sonno, i passi, l'energia attiva, gli allenamenti e la frequenza cardiaca per la tua Batteria. Sono dati che il tuo Apple Watch raccoglie già automaticamente. Se vuoi, chiede anche il permesso di inviarti notifiche per gli avvisi di stress. Puoi cambiare l'accesso a Salute quando vuoi dall'iPhone, nell'app Salute: tocca la tua foto del profilo e, sotto Privacy, App → Vela."),
   ],
   "contact_h": "Contatti e supporto",
@@ -2274,7 +2272,7 @@ L["pt"] = {
   "faq": [
     ("De que Apple Watch preciso?", "A Vela requer um Apple Watch com watchOS 26 ou posterior. Funciona como app independente — o iPhone não precisa de estar por perto para fazer uma medição."),
     ("Porque demora alguns dias a mostrar a minha pontuação?", "A Vela precisa de conhecer a sua HRV pessoal antes de calcular uma pontuação com significado. Durante os primeiros 7–14 dias constrói a sua linha de base — a partir daí, cada leitura reflete o seu estado real."),
-    ("Onde são guardados os meus dados?", "Os seus dados sincronizam-se de forma privada através do seu próprio iCloud. A Vela não tem servidores próprios — nunca enviamos nem guardamos os seus dados fora da sua conta."),
+    ("Onde ficam guardados os meus dados?", "Os dados de saúde que a Vela lê ficam no seu Apple Watch. Para o seu iCloud privado só vão os resultados que calcula, para que os veja também nos seus outros relógios. A Vela não tem servidores, e pode apagar tudo em Definições → Apagar os meus dados. Os detalhes estão na <a href=\"/pt/privacy/\">política de privacidade</a>."),
     ("Que permissões precisa a Vela?", "A Vela pede acesso apenas de leitura ao HealthKit: a variabilidade da frequência cardíaca para a sua pontuação de stress, e o sono, os passos, a energia ativa, os treinos e a frequência cardíaca para a sua Bateria. São dados que o seu Apple Watch já recolhe automaticamente. Se quiser, também pede permissão para lhe enviar notificações com os avisos de stress. Pode alterar o acesso à Saúde quando quiser no iPhone, na app Saúde: toque na sua fotografia de perfil e, em Privacidade, Aplicações → Vela."),
   ],
   "contact_h": "Contacto e suporte",
@@ -2385,7 +2383,7 @@ L["cs"] = {
   "faq": [
     ("Jaké Apple Watch potřebuji?", "Vela vyžaduje Apple Watch s watchOS 26 nebo novějším. Funguje jako samostatná aplikace — pro měření nemusíte mít iPhone poblíž."),
     ("Proč trvá několik dní, než se zobrazí moje skóre?", "Vela se nejdřív musí naučit vaše osobní HRV, než dokáže spočítat smysluplné skóre. Během prvních 7–14 dní si vytváří vaši základní linii — od té chvíle každé měření odráží váš skutečný stav."),
-    ("Kde jsou uložena moje data?", "Vaše data se synchronizují soukromě přes váš vlastní iCloud. Vela nemá žádné vlastní servery — vaše data nikdy neodesíláme ani neukládáme mimo váš účet."),
+    ("Kde se ukládají moje data?", "Zdravotní data, která Vela čte, zůstávají ve vašich Apple Watch. Do vašeho soukromého iCloudu jdou jen výsledky, které spočítá, abyste je viděli i na dalších hodinkách. Vela nemá žádné servery a všechno můžete smazat v Nastavení → Smazat moje data. Podrobnosti najdete v <a href=\"/cs/privacy/\">zásadách ochrany soukromí</a>."),
     ("Jaká oprávnění Vela potřebuje?", "Vela žádá o přístup k HealthKitu pouze pro čtení: variabilitu srdečního tepu pro vaše skóre stresu a spánek, kroky, aktivní energii, tréninky a srdeční tep pro vaši Baterii. Jsou to data, která vaše Apple Watch už automaticky shromažďují. Pokud chcete, požádá také o povolení posílat vám oznámení s upozorněními na stres. Přístup ke Zdraví můžete kdykoli změnit v iPhonu, v aplikaci Zdraví: klepněte na svůj profilový obrázek a v části Soukromí na Aplikace → Vela."),
   ],
   "contact_h": "Kontakt a podpora",
@@ -2496,7 +2494,7 @@ L["el"] = {
   "faq": [
     ("Ποιο Apple Watch χρειάζομαι;", "Το Vela απαιτεί Apple Watch με watchOS 26 ή νεότερο. Λειτουργεί ως αυτόνομη εφαρμογή — το iPhone σας δεν χρειάζεται να είναι κοντά για να γίνει μια μέτρηση."),
     ("Γιατί χρειάζονται μερικές ημέρες για να εμφανιστεί το σκορ μου;", "Το Vela πρέπει πρώτα να μάθει το προσωπικό σας HRV για να υπολογίσει ένα ουσιαστικό σκορ. Τις πρώτες 7–14 ημέρες χτίζει το baseline σας — από εκεί και πέρα, κάθε μέτρηση αντικατοπτρίζει την πραγματική σας κατάσταση."),
-    ("Πού αποθηκεύονται τα δεδομένα μου;", "Τα δεδομένα σας συγχρονίζονται ιδιωτικά μέσω του δικού σας iCloud. Το Vela δεν έχει δικούς του διακομιστές — δεν στέλνουμε ούτε αποθηκεύουμε ποτέ τα δεδομένα σας εκτός του λογαριασμού σας."),
+    ("Πού αποθηκεύονται τα δεδομένα μου;", "Τα δεδομένα υγείας που διαβάζει το Vela μένουν στο Apple Watch σας. Στο ιδιωτικό σας iCloud πηγαίνουν μόνο τα αποτελέσματα που υπολογίζει, για να τα βλέπετε και στα άλλα ρολόγια σας. Το Vela δεν έχει διακομιστές, και μπορείτε να τα διαγράψετε όλα από τις Ρυθμίσεις → Διαγραφή δεδομένων μου. Οι λεπτομέρειες βρίσκονται στην <a href=\"/el/privacy/\">πολιτική απορρήτου</a>."),
     ("Ποιες άδειες χρειάζεται το Vela;", "Το Vela ζητά πρόσβαση μόνο για ανάγνωση στο HealthKit: τη μεταβλητότητα καρδιακού ρυθμού για το σκορ άγχους σας, και τον ύπνο, τα βήματα, την ενεργή ενέργεια, τις προπονήσεις και τον καρδιακό ρυθμό για την Μπαταρία σας. Είναι δεδομένα που το Apple Watch σας συλλέγει ήδη αυτόματα. Αν θέλετε, ζητά επίσης άδεια να σας στέλνει ειδοποιήσεις για το άγχος. Μπορείτε να αλλάξετε την πρόσβαση στην Υγεία όποτε θέλετε από το iPhone, στην εφαρμογή Υγεία: αγγίξτε τη φωτογραφία του προφίλ σας και, στην ενότητα «Απόρρητο», «Εφαρμογές» → Vela."),
   ],
   "contact_h": "Επικοινωνία & υποστήριξη",
@@ -2607,7 +2605,7 @@ L["ja"] = {
   "faq": [
     ("どの Apple Watch が必要ですか？", "Vela には watchOS 26 以降の Apple Watch が必要です。単体で動作するため、測定に iPhone が近くにある必要はありません。"),
     ("スコアが表示されるまで数日かかるのはなぜですか？", "意味のあるスコアを算出するには、Vela がまずあなた個人の HRV を学習する必要があります。最初の 7〜14 日間でベースラインを構築し、それ以降は各測定値が実際の状態を反映します。"),
-    ("データはどこに保存されますか？", "データはあなた自身の iCloud を通じてプライベートに同期されます。Vela は独自のサーバーを持たず、あなたのアカウントの外にデータを送信・保存することは一切ありません。"),
+    ("データはどこに保存されますか？", "Vela が読み取る健康データは、あなたの Apple Watch の中にとどまります。あなたのプライベートな iCloud に送られるのは Vela が計算した結果だけで、ほかの時計でも見られるようにするためです。Vela はサーバーを持っておらず、設定 → データを削除 からすべて削除できます。詳しくは<a href=\"/ja/privacy/\">プライバシーポリシー</a>をご覧ください。"),
     ("Vela はどの権限を必要としますか？", "Vela は HealthKit への読み取り専用アクセスを求めます。ストレススコアのために心拍変動を、バッテリーのために睡眠・歩数・アクティブエネルギー・ワークアウト・心拍数を読み取ります。いずれも Apple Watch がすでに自動的に収集しているデータです。ご希望の場合は、ストレスの通知を送るための許可も求めます。ヘルスケアへのアクセスは、iPhone のヘルスケアアプリでいつでも変更できます。プロフィール写真をタップし、「プライバシー」の「アプリ」→「Vela」を選びます。"),
   ],
   "contact_h": "お問い合わせとサポート",
