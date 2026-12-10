@@ -584,7 +584,8 @@ def site_header(code, t, home):
  </div>
 </header>"""
 
-def site_footer(code, t, page, home):
+def site_footer(code, t, page, home, langs=True):
+    """langs=False leaves out the language row: for a page that exists only in English."""
     L = t["landing"]; R = L.get("redesign", {})
     base = "" if home else path_for(code, "landing")
     heads = R.get("foot_heads", ("Vela", "", ""))
@@ -615,11 +616,12 @@ def site_footer(code, t, page, home):
         <a href="{path_for(code, 'privacy')}">{L['footer_privacy']}</a>
         <a href="{path_for(code, 'accessibility')}">{t['a11y']['title']}</a>
         <a href="{path_for(code, 'legal')}">{LEGAL[code]['footer']}</a>
+        <a href="{CONSUMER_HEALTH_PATH}"{'' if code == 'en' else ' hreflang="en"'}>{CONSUMER_HEALTH_FOOTER[code]}</a>
       </div>
     </div>
     <div class="foot-bottom">
       <span>© 2026 Vela · {t['rights']}</span>
-      {lang_row(page, code, t['lang_label'])}
+      {lang_row(page, code, t['lang_label']) if langs else ''}
     </div>
   </div>
   <p class="wordmark" aria-hidden="true">vela</p>
@@ -1231,10 +1233,11 @@ L["es"] = {
       ("Responsable y tus derechos", [
         "El responsable de Vela y de esta web es {owner}. El NIF y la dirección están en el <a href=\"{legal}\">aviso legal</a>.",
         "Vela trata tus datos de salud solo en tu Apple Watch y solo con tu consentimiento explícito: el que das al permitirle el acceso a Salud. Puedes retirarlo cuando quieras desde la app Salud del iPhone, como se explica más arriba.",
-        "Como Vela no tiene servidores, no tenemos ningún dato tuyo que podamos consultar, corregir o entregarte: los tienes tú, y puedes borrarlos como se explica más arriba. Si nos escribes, usamos tu email y tu mensaje solo para contestarte, y no los guardamos más tiempo del necesario para atender tu consulta. Sobre esos datos puedes ejercer los derechos de acceso, rectificación, supresión, limitación, portabilidad y oposición escribiendo a la dirección de contacto.",
+        "Como Vela no tiene servidores, no tenemos ningún dato tuyo que podamos consultar, corregir o entregarte: los tienes tú, y puedes borrarlos como se explica más arriba. Si nos escribes, usamos tu email y tu mensaje solo para contestarte, y no los guardamos más tiempo del necesario para atender tu consulta. La base legal es tu consentimiento: nos escribes para que te contestemos. Sobre esos datos puedes ejercer los derechos de acceso, rectificación, supresión, limitación, portabilidad y oposición escribiendo a la dirección de contacto.",
+        "El correo lo gestiona Gmail, de Google, y esta web está alojada en GitHub. Las dos empresas están en Estados Unidos y pueden tratar allí tu email y tu dirección IP, al amparo del Marco de Privacidad de Datos UE-EE. UU. y de sus extensiones para el Reino Unido y Suiza.",
         "Si crees que no se han respetado tus derechos, puedes reclamar ante la Agencia Española de Protección de Datos (<a href=\"https://www.aepd.es\">aepd.es</a>) o ante la autoridad de protección de datos de tu país."]),
       ("Esta web", [
-        "Esta web no usa cookies ni analítica y no carga nada de terceros: hasta las fuentes se sirven desde el propio dominio. Está alojada en GitHub Pages, de GitHub, Inc., que registra la dirección IP de cada visita por seguridad (<a href=\"https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages#data-collection\">más información</a>)."]),
+        "Esta web no usa cookies ni analítica y no carga nada de terceros: hasta las fuentes se sirven desde el propio dominio. Está alojada en GitHub Pages, de GitHub, Inc., que registra la dirección IP de cada visita por seguridad (<a href=\"https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages#data-collection\">más información</a>). La base legal es nuestro interés legítimo en mantener la web segura."]),
       ("Cambios en esta política", [
         "Si esta política de privacidad cambia, publicaremos la versión actualizada en esta URL, con su fecha."]),
     ],
@@ -1374,10 +1377,11 @@ L["en"] = {
       ("Who is responsible, and your rights", [
         "The controller of Vela and of this website is {owner}. The tax ID and postal address are in the <a href=\"{legal}\">legal notice</a>.",
         "Vela processes your health data only on your Apple Watch, and only with your explicit consent: the one you give when you allow it access to Health. You can withdraw it at any time from the Health app on your iPhone, as explained above.",
-        "Because Vela has no servers, we hold no data of yours that we could look up, correct or hand over: you have it, and you can delete it as explained above. If you email us, we use your address and your message only to reply, and we keep them no longer than needed to deal with your request. For that data, you can exercise your rights of access, rectification, erasure, restriction, portability and objection by writing to the contact address.",
+        "Because Vela has no servers, we hold no data of yours that we could look up, correct or hand over: you have it, and you can delete it as explained above. If you email us, we use your address and your message only to reply, and we keep them no longer than needed to deal with your request. The legal basis is your consent: you write to us so that we reply. For that data, you can exercise your rights of access, rectification, erasure, restriction, portability and objection by writing to the contact address.",
+        "Email is handled by Gmail, from Google, and this website is hosted on GitHub. Both companies are in the United States and may process your email and your IP address there, under the EU-U.S. Data Privacy Framework and its extensions for the United Kingdom and Switzerland.",
         "If you believe your rights have not been respected, you can lodge a complaint with the Spanish Data Protection Agency (<a href=\"https://www.aepd.es\">aepd.es</a>) or with the data protection authority of your country."]),
       ("This website", [
-        "This website uses no cookies and no analytics, and it loads nothing from third parties: even the fonts are served from its own domain. It is hosted on GitHub Pages, by GitHub, Inc., which logs the IP address of every visit for security purposes (<a href=\"https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages#data-collection\">more information</a>)."]),
+        "This website uses no cookies and no analytics, and it loads nothing from third parties: even the fonts are served from its own domain. It is hosted on GitHub Pages, by GitHub, Inc., which logs the IP address of every visit for security purposes (<a href=\"https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages#data-collection\">more information</a>). The legal basis is our legitimate interest in keeping the website secure."]),
       ("Changes to this policy", [
         "If this privacy policy changes, we'll publish the updated version at this URL, with its date."]),
     ],
@@ -1488,10 +1492,11 @@ L["ca"] = {
       ("Responsable i els teus drets", [
         "El responsable de Vela i d'aquest web és {owner}. El NIF i l'adreça són a l'<a href=\"{legal}\">avís legal</a>.",
         "Vela tracta les teves dades de salut només al teu Apple Watch i només amb el teu consentiment explícit: el que dones quan li permets l'accés a Salut. El pots retirar quan vulguis des de l'app Salut de l'iPhone, com s'explica més amunt.",
-        "Com que Vela no té servidors, no tenim cap dada teva que puguem consultar, corregir o lliurar-te: les tens tu, i les pots esborrar com s'explica més amunt. Si ens escrius, fem servir el teu correu i el teu missatge només per respondre't, i no els guardem més temps del necessari per atendre la teva consulta. Sobre aquestes dades pots exercir els drets d'accés, rectificació, supressió, limitació, portabilitat i oposició escrivint a l'adreça de contacte.",
+        "Com que Vela no té servidors, no tenim cap dada teva que puguem consultar, corregir o lliurar-te: les tens tu, i les pots esborrar com s'explica més amunt. Si ens escrius, fem servir el teu correu i el teu missatge només per respondre't, i no els guardem més temps del necessari per atendre la teva consulta. La base legal és el teu consentiment: ens escrius perquè et responguem. Sobre aquestes dades pots exercir els drets d'accés, rectificació, supressió, limitació, portabilitat i oposició escrivint a l'adreça de contacte.",
+        "El correu el gestiona Gmail, de Google, i aquest web l'allotja GitHub. Totes dues empreses són als Estats Units i hi poden tractar el teu correu i la teva adreça IP, a l'empara del Marc de Privadesa de Dades UE-EUA i de les seves extensions per al Regne Unit i Suïssa.",
         "Si creus que no s'han respectat els teus drets, pots presentar una reclamació a l'Agència Espanyola de Protecció de Dades (<a href=\"https://www.aepd.es\">aepd.es</a>) o a l'autoritat de protecció de dades del teu país."]),
       ("Aquest web", [
-        "Aquest web no fa servir galetes ni analítica i no carrega res de tercers: fins i tot les fonts se serveixen des del mateix domini. L'allotja GitHub Pages, de GitHub, Inc., que registra l'adreça IP de cada visita per motius de seguretat (<a href=\"https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages#data-collection\">més informació</a>)."]),
+        "Aquest web no fa servir galetes ni analítica i no carrega res de tercers: fins i tot les fonts se serveixen des del mateix domini. L'allotja GitHub Pages, de GitHub, Inc., que registra l'adreça IP de cada visita per motius de seguretat (<a href=\"https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages#data-collection\">més informació</a>). La base legal és el nostre interès legítim a mantenir el web segur."]),
       ("Canvis en aquesta política", [
         "Si aquesta política de privadesa canvia, publicarem la versió actualitzada en aquesta URL, amb la seva data."]),
     ],
@@ -1602,10 +1607,11 @@ L["eu"] = {
       ("Arduraduna eta zure eskubideak", [
         "Velaren eta webgune honen arduraduna {owner} da. IFZ eta helbidea <a href=\"{legal}\">lege-oharrean</a> daude.",
         "Velak zure osasun-datuak zure Apple Watch-ean bakarrik tratatzen ditu, eta zure baimen esplizituarekin bakarrik: Osasuna aplikaziorako sarbidea ematen diozunean ematen duzuna. Nahi duzunean ken dezakezu, iPhone-ko Osasuna aplikaziotik, goian azaltzen den bezala.",
-        "Velak zerbitzaririk ez duenez, ez daukagu zure daturik kontsultatu, zuzendu edo zuri emateko: zuk dauzkazu, eta goian azaltzen den bezala ezaba ditzakezu. Idazten badiguzu, zure helbide elektronikoa eta mezua erantzuteko bakarrik erabiltzen ditugu, eta ez ditugu zure kontsulta erantzuteko behar dena baino denbora gehiagoz gordetzen. Datu horien gainean sarbide-, zuzentze-, ezabatze-, mugatze-, eramangarritasun- eta aurka egiteko eskubideak erabil ditzakezu, harremanetarako helbidera idatzita.",
+        "Velak zerbitzaririk ez duenez, ez daukagu zure daturik kontsultatu, zuzendu edo zuri emateko: zuk dauzkazu, eta goian azaltzen den bezala ezaba ditzakezu. Idazten badiguzu, zure helbide elektronikoa eta mezua erantzuteko bakarrik erabiltzen ditugu, eta ez ditugu zure kontsulta erantzuteko behar dena baino denbora gehiagoz gordetzen. Oinarri juridikoa zure baimena da: erantzun diezazugun idazten diguzu. Datu horien gainean sarbide-, zuzentze-, ezabatze-, mugatze-, eramangarritasun- eta aurka egiteko eskubideak erabil ditzakezu, harremanetarako helbidera idatzita.",
+        "Posta elektronikoa Google-ren Gmail-ek kudeatzen du, eta webgune hau GitHub-ek ostatatzen du. Bi enpresak Estatu Batuetan daude, eta han trata ditzakete zure helbide elektronikoa eta IP helbidea, EB eta AEBen arteko Datuen Pribatutasun Esparruaren eta Erresuma Batura eta Suitzara egindako hedapenen babespean.",
         "Zure eskubideak errespetatu ez direla uste baduzu, erreklamazioa aurkez dezakezu Datuak Babesteko Espainiako Agentzian (<a href=\"https://www.aepd.es\">aepd.es</a>) edo zure herrialdeko datuak babesteko agintaritzan."]),
       ("Webgune hau", [
-        "Webgune honek ez du cookierik ez analitikarik erabiltzen, eta ez du hirugarrenen ezer kargatzen: letra-tipoak ere domeinu beretik zerbitzatzen dira. GitHub, Inc.-en GitHub Pages zerbitzuak ostatatzen du, eta bisita bakoitzaren IP helbidea erregistratzen du segurtasun-arrazoiengatik (<a href=\"https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages#data-collection\">informazio gehiago</a>)."]),
+        "Webgune honek ez du cookierik ez analitikarik erabiltzen, eta ez du hirugarrenen ezer kargatzen: letra-tipoak ere domeinu beretik zerbitzatzen dira. GitHub, Inc.-en GitHub Pages zerbitzuak ostatatzen du, eta bisita bakoitzaren IP helbidea erregistratzen du segurtasun-arrazoiengatik (<a href=\"https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages#data-collection\">informazio gehiago</a>). Oinarri juridikoa webgunea seguru mantentzeko dugun interes legitimoa da."]),
       ("Politika honen aldaketak", [
         "Pribatutasun-politika hau aldatzen bada, bertsio eguneratua URL honetan argitaratuko dugu, bere datarekin."]),
     ],
@@ -1716,10 +1722,11 @@ L["gl"] = {
       ("Responsable e os teus dereitos", [
         "O responsable de Vela e desta web é {owner}. O NIF e o enderezo están no <a href=\"{legal}\">aviso legal</a>.",
         "Vela trata os teus datos de saúde só no teu Apple Watch e só co teu consentimento explícito: o que dás cando lle permites o acceso a Saúde. Podes retiralo cando queiras desde a app Saúde do iPhone, como se explica máis arriba.",
-        "Como Vela non ten servidores, non temos ningún dato teu que poidamos consultar, corrixir ou entregarche: tes ti os datos, e podes borralos como se explica máis arriba. Se nos escribes, usamos o teu correo e a túa mensaxe só para responderche, e non os gardamos máis tempo do necesario para atender a túa consulta. Sobre eses datos podes exercer os dereitos de acceso, rectificación, supresión, limitación, portabilidade e oposición escribindo ao enderezo de contacto.",
+        "Como Vela non ten servidores, non temos ningún dato teu que poidamos consultar, corrixir ou entregarche: tes ti os datos, e podes borralos como se explica máis arriba. Se nos escribes, usamos o teu correo e a túa mensaxe só para responderche, e non os gardamos máis tempo do necesario para atender a túa consulta. A base legal é o teu consentimento: escríbesnos para que che respondamos. Sobre eses datos podes exercer os dereitos de acceso, rectificación, supresión, limitación, portabilidade e oposición escribindo ao enderezo de contacto.",
+        "O correo xestiónao Gmail, de Google, e esta web está aloxada en GitHub. As dúas empresas están nos Estados Unidos e poden tratar alí o teu correo e o teu enderezo IP, ao abeiro do Marco de Privacidade de Datos UE-EUA e das súas extensións para o Reino Unido e Suíza.",
         "Se cres que non se respectaron os teus dereitos, podes reclamar ante a Axencia Española de Protección de Datos (<a href=\"https://www.aepd.es\">aepd.es</a>) ou ante a autoridade de protección de datos do teu país."]),
       ("Esta web", [
-        "Esta web non usa cookies nin analítica e non carga nada de terceiros: ata as fontes se serven desde o propio dominio. Está aloxada en GitHub Pages, de GitHub, Inc., que rexistra o enderezo IP de cada visita por seguridade (<a href=\"https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages#data-collection\">máis información</a>)."]),
+        "Esta web non usa cookies nin analítica e non carga nada de terceiros: ata as fontes se serven desde o propio dominio. Está aloxada en GitHub Pages, de GitHub, Inc., que rexistra o enderezo IP de cada visita por seguridade (<a href=\"https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages#data-collection\">máis información</a>). A base legal é o noso interese lexítimo en manter a web segura."]),
       ("Cambios nesta política", [
         "Se esta política de privacidade cambia, publicaremos a versión actualizada nesta URL, coa súa data."]),
     ],
@@ -1830,10 +1837,11 @@ L["fr"] = {
       ("Responsable et vos droits", [
         "Le responsable de Vela et de ce site est {owner}. L'identifiant fiscal et l'adresse figurent dans les <a href=\"{legal}\">mentions légales</a>.",
         "Vela traite vos données de santé uniquement sur votre Apple Watch, et uniquement avec votre consentement explicite : celui que vous donnez en l'autorisant à accéder à Santé. Vous pouvez le retirer à tout moment depuis l'app Santé de l'iPhone, comme expliqué plus haut.",
-        "Comme Vela n'a pas de serveurs, nous ne détenons aucune donnée vous concernant que nous pourrions consulter, corriger ou vous remettre : c'est vous qui les avez, et vous pouvez les supprimer comme expliqué plus haut. Si vous nous écrivez, nous utilisons votre adresse e-mail et votre message uniquement pour vous répondre, et nous ne les conservons pas plus longtemps que nécessaire pour traiter votre demande. Pour ces données, vous pouvez exercer vos droits d'accès, de rectification, d'effacement, de limitation, de portabilité et d'opposition en écrivant à l'adresse de contact.",
+        "Comme Vela n'a pas de serveurs, nous ne détenons aucune donnée vous concernant que nous pourrions consulter, corriger ou vous remettre : c'est vous qui les avez, et vous pouvez les supprimer comme expliqué plus haut. Si vous nous écrivez, nous utilisons votre adresse e-mail et votre message uniquement pour vous répondre, et nous ne les conservons pas plus longtemps que nécessaire pour traiter votre demande. La base légale est votre consentement : vous nous écrivez pour que nous vous répondions. Pour ces données, vous pouvez exercer vos droits d'accès, de rectification, d'effacement, de limitation, de portabilité et d'opposition en écrivant à l'adresse de contact.",
+        "Les e-mails sont gérés par Gmail, de Google, et ce site est hébergé par GitHub. Ces deux entreprises sont établies aux États-Unis et peuvent y traiter votre adresse e-mail et votre adresse IP, au titre du cadre de protection des données UE-États-Unis et de ses extensions au Royaume-Uni et à la Suisse.",
         "Si vous estimez que vos droits n'ont pas été respectés, vous pouvez introduire une réclamation auprès de l'Agence espagnole de protection des données (AEPD, <a href=\"https://www.aepd.es\">aepd.es</a>) ou de l'autorité de protection des données de votre pays."]),
       ("Ce site", [
-        "Ce site n'utilise ni cookies ni outils d'analyse, et ne charge rien depuis des tiers : même les polices sont servies depuis son propre domaine. Il est hébergé par GitHub Pages, de GitHub, Inc., qui enregistre l'adresse IP de chaque visite pour des raisons de sécurité (<a href=\"https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages#data-collection\">en savoir plus</a>)."]),
+        "Ce site n'utilise ni cookies ni outils d'analyse, et ne charge rien depuis des tiers : même les polices sont servies depuis son propre domaine. Il est hébergé par GitHub Pages, de GitHub, Inc., qui enregistre l'adresse IP de chaque visite pour des raisons de sécurité (<a href=\"https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages#data-collection\">en savoir plus</a>). La base légale est notre intérêt légitime à assurer la sécurité du site."]),
       ("Modifications de cette politique", [
         "Si cette politique de confidentialité change, nous publierons la version mise à jour à cette URL, avec sa date."]),
     ],
@@ -1944,10 +1952,11 @@ L["de"] = {
       ("Verantwortlicher und deine Rechte", [
         "Verantwortlich für Vela und diese Website ist {owner}. Steuernummer und Anschrift stehen im <a href=\"{legal}\">Impressum</a>.",
         "Vela verarbeitet deine Gesundheitsdaten nur auf deiner Apple Watch und nur mit deiner ausdrücklichen Einwilligung: der, die du gibst, wenn du Vela den Zugriff auf Health erlaubst. Du kannst sie jederzeit in der Health-App auf dem iPhone widerrufen, wie oben beschrieben.",
-        "Da Vela keine Server hat, haben wir keine Daten von dir, die wir einsehen, berichtigen oder dir herausgeben könnten: Du hast sie, und du kannst sie wie oben beschrieben löschen. Wenn du uns schreibst, nutzen wir deine E-Mail-Adresse und deine Nachricht nur, um dir zu antworten, und bewahren sie nicht länger auf, als für deine Anfrage nötig ist. Für diese Daten hast du das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch; schreib dazu an die Kontaktadresse.",
+        "Da Vela keine Server hat, haben wir keine Daten von dir, die wir einsehen, berichtigen oder dir herausgeben könnten: Du hast sie, und du kannst sie wie oben beschrieben löschen. Wenn du uns schreibst, nutzen wir deine E-Mail-Adresse und deine Nachricht nur, um dir zu antworten, und bewahren sie nicht länger auf, als für deine Anfrage nötig ist. Rechtsgrundlage ist deine Einwilligung: Du schreibst uns, damit wir dir antworten. Für diese Daten hast du das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch; schreib dazu an die Kontaktadresse.",
+        "E-Mails laufen über Gmail von Google, und diese Website wird bei GitHub gehostet. Beide Unternehmen sitzen in den USA und können deine E-Mail-Adresse und deine IP-Adresse dort verarbeiten, auf Grundlage des EU-US-Datenschutzrahmens (Data Privacy Framework) und seiner Erweiterungen für das Vereinigte Königreich und die Schweiz.",
         "Wenn du meinst, dass deine Rechte nicht gewahrt wurden, kannst du dich bei der spanischen Datenschutzbehörde (AEPD, <a href=\"https://www.aepd.es\">aepd.es</a>) oder bei der Datenschutzaufsichtsbehörde deines Landes beschweren."]),
       ("Diese Website", [
-        "Diese Website verwendet keine Cookies und keine Analyse-Tools und lädt nichts von Dritten: Auch die Schriften kommen von der eigenen Domain. Gehostet wird sie bei GitHub Pages (GitHub, Inc.), das die IP-Adresse jedes Besuchs aus Sicherheitsgründen protokolliert (<a href=\"https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages#data-collection\">mehr dazu</a>)."]),
+        "Diese Website verwendet keine Cookies und keine Analyse-Tools und lädt nichts von Dritten: Auch die Schriften kommen von der eigenen Domain. Gehostet wird sie bei GitHub Pages (GitHub, Inc.), das die IP-Adresse jedes Besuchs aus Sicherheitsgründen protokolliert (<a href=\"https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages#data-collection\">mehr dazu</a>). Rechtsgrundlage ist unser berechtigtes Interesse an einer sicheren Website."]),
       ("Änderungen an dieser Erklärung", [
         "Wenn sich diese Datenschutzerklärung ändert, veröffentlichen wir die aktualisierte Fassung unter dieser URL, mit ihrem Datum."]),
     ],
@@ -2058,10 +2067,11 @@ L["it"] = {
       ("Titolare e i tuoi diritti", [
         "Il titolare di Vela e di questo sito è {owner}. Codice fiscale e indirizzo sono nelle <a href=\"{legal}\">note legali</a>.",
         "Vela tratta i tuoi dati sanitari solo sul tuo Apple Watch e solo con il tuo consenso esplicito: quello che dai quando le consenti l'accesso a Salute. Puoi revocarlo quando vuoi dall'app Salute dell'iPhone, come spiegato sopra.",
-        "Poiché Vela non ha server, non abbiamo nessun tuo dato da consultare, correggere o consegnarti: li hai tu, e puoi eliminarli come spiegato sopra. Se ci scrivi, usiamo il tuo indirizzo email e il tuo messaggio solo per risponderti, e non li conserviamo più del necessario per gestire la tua richiesta. Per questi dati puoi esercitare i diritti di accesso, rettifica, cancellazione, limitazione, portabilità e opposizione scrivendo all'indirizzo di contatto.",
+        "Poiché Vela non ha server, non abbiamo nessun tuo dato da consultare, correggere o consegnarti: li hai tu, e puoi eliminarli come spiegato sopra. Se ci scrivi, usiamo il tuo indirizzo email e il tuo messaggio solo per risponderti, e non li conserviamo più del necessario per gestire la tua richiesta. La base giuridica è il tuo consenso: ci scrivi perché ti rispondiamo. Per questi dati puoi esercitare i diritti di accesso, rettifica, cancellazione, limitazione, portabilità e opposizione scrivendo all'indirizzo di contatto.",
+        "La posta è gestita da Gmail, di Google, e questo sito è ospitato su GitHub. Entrambe le aziende hanno sede negli Stati Uniti e possono trattare lì il tuo indirizzo email e il tuo indirizzo IP, nell'ambito del quadro UE-USA per la protezione dei dati personali (Data Privacy Framework) e delle sue estensioni al Regno Unito e alla Svizzera.",
         "Se ritieni che i tuoi diritti non siano stati rispettati, puoi presentare reclamo all'Agenzia spagnola per la protezione dei dati (AEPD, <a href=\"https://www.aepd.es\">aepd.es</a>) o all'autorità di protezione dei dati del tuo Paese."]),
       ("Questo sito", [
-        "Questo sito non usa cookie né strumenti di analisi e non carica nulla da terzi: anche i caratteri sono serviti dal suo stesso dominio. È ospitato su GitHub Pages, di GitHub, Inc., che registra l'indirizzo IP di ogni visita per motivi di sicurezza (<a href=\"https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages#data-collection\">maggiori informazioni</a>)."]),
+        "Questo sito non usa cookie né strumenti di analisi e non carica nulla da terzi: anche i caratteri sono serviti dal suo stesso dominio. È ospitato su GitHub Pages, di GitHub, Inc., che registra l'indirizzo IP di ogni visita per motivi di sicurezza (<a href=\"https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages#data-collection\">maggiori informazioni</a>). La base giuridica è il nostro legittimo interesse a mantenere sicuro il sito."]),
       ("Modifiche a questa informativa", [
         "Se questa informativa sulla privacy cambia, pubblicheremo la versione aggiornata a questo URL, con la sua data."]),
     ],
@@ -2172,10 +2182,11 @@ L["pt"] = {
       ("Responsável e os seus direitos", [
         "O responsável pela Vela e por este site é {owner}. O NIF e a morada constam do <a href=\"{legal}\">aviso legal</a>.",
         "A Vela trata os seus dados de saúde apenas no seu Apple Watch e apenas com o seu consentimento explícito: o que dá ao permitir-lhe o acesso à app Saúde. Pode retirá-lo quando quiser na app Saúde do iPhone, como se explica acima.",
-        "Como a Vela não tem servidores, não temos nenhum dado seu que possamos consultar, corrigir ou entregar-lhe: os dados estão consigo, e pode apagá-los como se explica acima. Se nos escrever, usamos o seu e-mail e a sua mensagem apenas para lhe responder, e não os guardamos mais tempo do que o necessário para tratar o seu pedido. Sobre esses dados, pode exercer os direitos de acesso, retificação, apagamento, limitação, portabilidade e oposição, escrevendo para o endereço de contacto.",
+        "Como a Vela não tem servidores, não temos nenhum dado seu que possamos consultar, corrigir ou entregar-lhe: os dados estão consigo, e pode apagá-los como se explica acima. Se nos escrever, usamos o seu e-mail e a sua mensagem apenas para lhe responder, e não os guardamos mais tempo do que o necessário para tratar o seu pedido. A base legal é o seu consentimento: escreve-nos para que lhe respondamos. Sobre esses dados, pode exercer os direitos de acesso, retificação, apagamento, limitação, portabilidade e oposição, escrevendo para o endereço de contacto.",
+        "O e-mail é gerido pelo Gmail, da Google, e este site está alojado no GitHub. As duas empresas estão nos Estados Unidos e podem tratar aí o seu e-mail e o seu endereço IP, ao abrigo do Quadro de Privacidade de Dados UE-EUA e das suas extensões ao Reino Unido e à Suíça.",
         "Se considerar que os seus direitos não foram respeitados, pode apresentar reclamação à Agência Espanhola de Proteção de Dados (AEPD, <a href=\"https://www.aepd.es\">aepd.es</a>) ou à autoridade de proteção de dados do seu país."]),
       ("Este site", [
-        "Este site não usa cookies nem ferramentas de análise e não carrega nada de terceiros: até as fontes são servidas a partir do próprio domínio. Está alojado no GitHub Pages, da GitHub, Inc., que regista o endereço IP de cada visita por motivos de segurança (<a href=\"https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages#data-collection\">mais informações</a>)."]),
+        "Este site não usa cookies nem ferramentas de análise e não carrega nada de terceiros: até as fontes são servidas a partir do próprio domínio. Está alojado no GitHub Pages, da GitHub, Inc., que regista o endereço IP de cada visita por motivos de segurança (<a href=\"https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages#data-collection\">mais informações</a>). A base legal é o nosso interesse legítimo em manter o site seguro."]),
       ("Alterações a esta política", [
         "Se esta política de privacidade mudar, publicaremos a versão atualizada neste URL, com a respetiva data."]),
     ],
@@ -2286,10 +2297,11 @@ L["cs"] = {
       ("Správce a vaše práva", [
         "Správcem aplikace Vela a tohoto webu je {owner}. Daňové identifikační číslo a adresa jsou uvedeny v <a href=\"{legal}\">právních informacích</a>.",
         "Vela zpracovává vaše zdravotní data pouze ve vašich Apple Watch a pouze s vaším výslovným souhlasem: tím, který udělíte, když jí povolíte přístup ke Zdraví. Souhlas můžete kdykoli odvolat v aplikaci Zdraví na iPhonu, jak je popsáno výše.",
-        "Protože Vela nemá žádné servery, nemáme o vás žádná data, která bychom mohli zobrazit, opravit nebo vám předat: máte je vy a můžete je smazat, jak je popsáno výše. Pokud nám napíšete, použijeme váš e-mail a vaši zprávu jen k odpovědi a neuchováváme je déle, než je nutné k vyřízení vašeho dotazu. U těchto údajů můžete uplatnit právo na přístup, opravu, výmaz, omezení zpracování, přenositelnost a právo vznést námitku, a to napsáním na kontaktní adresu.",
+        "Protože Vela nemá žádné servery, nemáme o vás žádná data, která bychom mohli zobrazit, opravit nebo vám předat: máte je vy a můžete je smazat, jak je popsáno výše. Pokud nám napíšete, použijeme váš e-mail a vaši zprávu jen k odpovědi a neuchováváme je déle, než je nutné k vyřízení vašeho dotazu. Právním základem je váš souhlas: píšete nám, abychom vám odpověděli. U těchto údajů můžete uplatnit právo na přístup, opravu, výmaz, omezení zpracování, přenositelnost a právo vznést námitku, a to napsáním na kontaktní adresu.",
+        "E-maily spravuje Gmail společnosti Google a tento web hostuje GitHub. Obě společnosti sídlí ve Spojených státech a mohou tam váš e-mail a vaši IP adresu zpracovávat na základě rámce ochrany osobních údajů mezi EU a USA (Data Privacy Framework) a jeho rozšíření na Spojené království a Švýcarsko.",
         "Pokud se domníváte, že vaše práva nebyla dodržena, můžete podat stížnost u španělského úřadu pro ochranu osobních údajů (AEPD, <a href=\"https://www.aepd.es\">aepd.es</a>) nebo u úřadu pro ochranu osobních údajů ve vaší zemi."]),
       ("Tento web", [
-        "Tento web nepoužívá cookies ani analytické nástroje a nenačítá nic od třetích stran: i písma se načítají z jeho vlastní domény. Hostuje ho služba GitHub Pages společnosti GitHub, Inc., která z bezpečnostních důvodů zaznamenává IP adresu každé návštěvy (<a href=\"https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages#data-collection\">více informací</a>)."]),
+        "Tento web nepoužívá cookies ani analytické nástroje a nenačítá nic od třetích stran: i písma se načítají z jeho vlastní domény. Hostuje ho služba GitHub Pages společnosti GitHub, Inc., která z bezpečnostních důvodů zaznamenává IP adresu každé návštěvy (<a href=\"https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages#data-collection\">více informací</a>). Právním základem je náš oprávněný zájem na zabezpečení webu."]),
       ("Změny těchto zásad", [
         "Pokud se tyto zásady ochrany soukromí změní, zveřejníme aktualizovanou verzi na této adrese URL s jejím datem."]),
     ],
@@ -2400,10 +2412,11 @@ L["el"] = {
       ("Υπεύθυνος επεξεργασίας και τα δικαιώματά σας", [
         "Υπεύθυνος επεξεργασίας για το Vela και αυτόν τον ιστότοπο: {owner}. Ο ΑΦΜ και η διεύθυνση αναγράφονται στις <a href=\"{legal}\">νομικές πληροφορίες</a>.",
         "Το Vela επεξεργάζεται τα δεδομένα υγείας σας μόνο στο Apple Watch σας και μόνο με τη ρητή συγκατάθεσή σας: αυτήν που δίνετε όταν του επιτρέπετε την πρόσβαση στην Υγεία. Μπορείτε να την ανακαλέσετε όποτε θέλετε από την εφαρμογή Υγεία στο iPhone, όπως εξηγείται παραπάνω.",
-        "Επειδή το Vela δεν έχει διακομιστές, δεν έχουμε κανένα δεδομένο σας που θα μπορούσαμε να δούμε, να διορθώσουμε ή να σας παραδώσουμε: τα έχετε εσείς και μπορείτε να τα διαγράψετε όπως εξηγείται παραπάνω. Αν μας γράψετε, χρησιμοποιούμε το email και το μήνυμά σας μόνο για να σας απαντήσουμε και δεν τα κρατάμε περισσότερο απ’ όσο χρειάζεται για να διεκπεραιωθεί το αίτημά σας. Για αυτά τα δεδομένα μπορείτε να ασκήσετε τα δικαιώματα πρόσβασης, διόρθωσης, διαγραφής, περιορισμού, φορητότητας και εναντίωσης, γράφοντας στη διεύθυνση επικοινωνίας.",
+        "Επειδή το Vela δεν έχει διακομιστές, δεν έχουμε κανένα δεδομένο σας που θα μπορούσαμε να δούμε, να διορθώσουμε ή να σας παραδώσουμε: τα έχετε εσείς και μπορείτε να τα διαγράψετε όπως εξηγείται παραπάνω. Αν μας γράψετε, χρησιμοποιούμε το email και το μήνυμά σας μόνο για να σας απαντήσουμε και δεν τα κρατάμε περισσότερο απ’ όσο χρειάζεται για να διεκπεραιωθεί το αίτημά σας. Νομική βάση είναι η συγκατάθεσή σας: μας γράφετε για να σας απαντήσουμε. Για αυτά τα δεδομένα μπορείτε να ασκήσετε τα δικαιώματα πρόσβασης, διόρθωσης, διαγραφής, περιορισμού, φορητότητας και εναντίωσης, γράφοντας στη διεύθυνση επικοινωνίας.",
+        "Τα email τα διαχειρίζεται το Gmail της Google, και ο ιστότοπος φιλοξενείται στο GitHub. Και οι δύο εταιρείες βρίσκονται στις Ηνωμένες Πολιτείες και μπορεί να επεξεργάζονται εκεί το email και τη διεύθυνση IP σας, βάσει του Πλαισίου Προστασίας Δεδομένων ΕΕ-ΗΠΑ και των επεκτάσεών του στο Ηνωμένο Βασίλειο και την Ελβετία.",
         "Αν θεωρείτε ότι δεν έγιναν σεβαστά τα δικαιώματά σας, μπορείτε να υποβάλετε καταγγελία στην Ισπανική Αρχή Προστασίας Δεδομένων (AEPD, <a href=\"https://www.aepd.es\">aepd.es</a>) ή στην αρχή προστασίας δεδομένων της χώρας σας."]),
       ("Αυτός ο ιστότοπος", [
-        "Αυτός ο ιστότοπος δεν χρησιμοποιεί cookies ούτε εργαλεία ανάλυσης και δεν φορτώνει τίποτα από τρίτους: ακόμη και οι γραμματοσειρές φορτώνονται από τον δικό του τομέα. Φιλοξενείται στο GitHub Pages της GitHub, Inc., η οποία καταγράφει τη διεύθυνση IP κάθε επίσκεψης για λόγους ασφαλείας (<a href=\"https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages#data-collection\">περισσότερες πληροφορίες</a>)."]),
+        "Αυτός ο ιστότοπος δεν χρησιμοποιεί cookies ούτε εργαλεία ανάλυσης και δεν φορτώνει τίποτα από τρίτους: ακόμη και οι γραμματοσειρές φορτώνονται από τον δικό του τομέα. Φιλοξενείται στο GitHub Pages της GitHub, Inc., η οποία καταγράφει τη διεύθυνση IP κάθε επίσκεψης για λόγους ασφαλείας (<a href=\"https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages#data-collection\">περισσότερες πληροφορίες</a>). Νομική βάση είναι το έννομο συμφέρον μας να διατηρούμε τον ιστότοπο ασφαλή."]),
       ("Αλλαγές σε αυτήν την πολιτική", [
         "Αν αυτή η πολιτική απορρήτου αλλάξει, θα δημοσιεύσουμε την ενημερωμένη έκδοση σε αυτή τη διεύθυνση URL, με την ημερομηνία της."]),
     ],
@@ -2514,10 +2527,11 @@ L["ja"] = {
       ("管理者とあなたの権利", [
         "Vela と本サイトの管理者は {owner} です。納税者番号と住所は<a href=\"{legal}\">法的情報</a>に記載しています。",
         "Vela があなたの健康データを処理するのは、あなたの Apple Watch の中だけで、あなたの明示的な同意がある場合に限ります。この同意は、ヘルスケアへのアクセスを許可したときにいただくものです。上記のとおり、iPhone のヘルスケアアプリからいつでも撤回できます。",
-        "Vela はサーバーを持たないため、私たちが閲覧・訂正・提供できるあなたのデータはありません。データはあなたの手元にあり、上記の方法で削除できます。お問い合わせをいただいた場合、メールアドレスとメッセージは返信のためだけに使い、対応に必要な期間を超えて保存しません。これらのデータについては、連絡先にご連絡いただくことで、アクセス、訂正、消去、処理の制限、データポータビリティ、異議申し立ての権利を行使できます。",
+        "Vela はサーバーを持たないため、私たちが閲覧・訂正・提供できるあなたのデータはありません。データはあなたの手元にあり、上記の方法で削除できます。お問い合わせをいただいた場合、メールアドレスとメッセージは返信のためだけに使い、対応に必要な期間を超えて保存しません。法的根拠は、返信を求めてご連絡いただくことによるあなたの同意です。これらのデータについては、連絡先にご連絡いただくことで、アクセス、訂正、消去、処理の制限、データポータビリティ、異議申し立ての権利を行使できます。",
+        "メールは Google の Gmail で管理し、本サイトは GitHub でホストしています。両社は米国にあり、EU-米国データプライバシーフレームワークおよびその英国・スイスへの拡張に基づき、あなたのメールアドレスと IP アドレスを米国で処理することがあります。",
         "あなたの権利が尊重されていないと思われる場合は、スペインのデータ保護機関（AEPD、<a href=\"https://www.aepd.es\">aepd.es</a>）またはお住まいの国のデータ保護機関に苦情を申し立てることができます。"]),
       ("本サイトについて", [
-        "本サイトは Cookie も解析ツールも使用せず、第三者のリソースも読み込みません。フォントも本サイトのドメインから配信しています。本サイトは GitHub, Inc. の GitHub Pages でホストされており、GitHub はセキュリティのために各アクセスの IP アドレスを記録します（<a href=\"https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages#data-collection\">詳細</a>）。"]),
+        "本サイトは Cookie も解析ツールも使用せず、第三者のリソースも読み込みません。フォントも本サイトのドメインから配信しています。本サイトは GitHub, Inc. の GitHub Pages でホストされており、GitHub はセキュリティのために各アクセスの IP アドレスを記録します（<a href=\"https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages#data-collection\">詳細</a>）。法的根拠は、本サイトの安全を保つという私たちの正当な利益です。"]),
       ("本ポリシーの変更", [
         "このプライバシーポリシーを変更する場合は、更新版を日付とともにこの URL で公開します。"]),
     ],
@@ -4021,6 +4035,102 @@ def render_legal(code, t):
 </html>
 """
 
+# ---------------------------------------------------------------------------
+# Consumer health data privacy policy, for the US (2026-12). Washington's My Health My
+# Data Act (RCW 19.373.020) asks for a policy of its own, linked from the homepage, and
+# the Attorney General's FAQ for a separate link that holds nothing the Act doesn't ask
+# for. Nevada (SB 370) asks for much the same, plus the effective date. Vela never
+# receives health data, but the Act counts deriving it as collecting, even on the watch,
+# so the page says what the app reads, where it stays and how to use each right.
+# Only in English, for US consumers; every footer, in every language, links to it.
+# If what Vela reads, keeps or shares changes, change this page with the privacy policy.
+CONSUMER_HEALTH_PATH = "/consumer-health-data/"
+
+CONSUMER_HEALTH_FOOTER = {
+    "es": "Datos de salud (EE. UU.)", "en": "Consumer Health Data Privacy Policy",
+    "ca": "Dades de salut (EUA)", "eu": "Osasun-datuak (AEB)", "gl": "Datos de saúde (EUA)",
+    "fr": "Données de santé (États-Unis)", "de": "Gesundheitsdaten (USA)",
+    "it": "Dati sulla salute (USA)", "pt": "Dados de saúde (EUA)", "cs": "Zdravotní údaje (USA)",
+    "el": "Δεδομένα υγείας (ΗΠΑ)", "ja": "健康データ（米国）",
+}
+
+CONSUMER_HEALTH = {
+    "title": "Consumer Health Data Privacy Policy",
+    "title_tag": "Vela HRV — Consumer Health Data Privacy Policy",
+    "updated": "Effective date: December 14, 2026",
+    "highlight": "This policy is for consumers in Washington, Nevada and other US states with consumer health data laws, such as Washington's My Health My Data Act. It covers Vela HRV, the Apple Watch app. The app reads your health data and does its calculations on your Apple Watch. We never receive that data, and we do not share or sell it.",
+    "sections": [
+        ("Consumer health data the app uses, and why", [
+            "With your permission, the app reads these data from Apple Health: heart rate variability (HRV), heart rate, resting heart rate, sleep, steps, active energy and workouts. From them it calculates your personal HRV baseline, your stress score, the trend of your HRV and your Battery: how much sleep recharges you and what drains it during the day. That is all it uses them for.",
+            "Your HRV samples, their daily averages and your baseline stay on your Apple Watch. The results Vela calculates (your stress scores, your Battery levels and your weekly insights) are kept in your private iCloud database, through Apple's CloudKit, so you can see them on your other watches. Only you can access them; we can't."]),
+        ("Where it comes from", [
+            "Only from Apple Health (HealthKit) on your own devices, after you allow access. Vela never writes to Apple Health."]),
+        ("Sharing and selling", [
+            "We do not share or sell consumer health data, so there are no categories of data we share and no third parties or affiliates we share it with. Vela has no servers, no analytics and no third-party SDKs."]),
+        ("Your rights", [
+            "Access: we hold no consumer health data about you, and if you ask, we will confirm it. Everything Vela has calculated is in the app.",
+            "Deletion: in the app, under Settings → Delete my data, Vela deletes your stress and Battery history and your weekly insights from your watch, from iCloud and from your other watches, along with the HRV samples and the baseline on the watch. Your data in the Health app is not touched.",
+            "Withdrawing consent: on your iPhone, in the Health app, tap your profile picture at the top, then under Privacy, tap Apps → Vela. There you can turn off Vela's access for each type of data or for all of them.",
+            "You can also write to {mail}. We answer within 45 days, free of charge. If we need more time, we will tell you why within those 45 days, and we will not take more than 45 days longer."]),
+        ("Appeals", [
+            "If we decline to act on a request, you can appeal by replying to our answer or by writing to {mail} with “Appeal” in the subject. We will answer in writing within 45 days, saying what we did or did not do and why. If we deny your appeal, you can file a complaint with the <a href=\"https://www.atg.wa.gov/file-complaint\">Washington State Attorney General</a> or, in Nevada, with the <a href=\"https://ag.nv.gov/Complaints/File_Complaint/\">Nevada Attorney General</a>."]),
+        ("Changes to this policy", [
+            "If this policy changes, we will publish the new version on this page with its effective date, and say at the top what has changed."]),
+        ("Contact", [
+            "Questions about this policy: {mail}. Our <a href=\"{privacy}\">Privacy Policy</a> covers the rest, including this website."]),
+    ],
+}
+
+def render_consumer_health():
+    t = L["en"]; g = CONSUMER_HEALTH
+    url = SITE_URL + CONSUMER_HEALTH_PATH
+
+    def fill(x):
+        return (x.replace("{mail}", f'<a class="contact-link" href="mailto:{MAIL}">{MAIL}</a>')
+                .replace("{privacy}", path_for("en", "privacy")))
+
+    sections = "\n".join(
+        f"""    <div class="fade-in">
+      <section>
+        <h2>{h}</h2>
+        {"".join(f'<p>{fill(x)}</p>' for x in ps)}
+      </section>
+    </div>"""
+        for h, ps in g["sections"])
+    seo = f"""<meta name="description" content="{esc_attr(plain(g['highlight']))}">
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Vela HRV">
+<meta property="og:url" content="{url}">
+<meta property="og:title" content="{esc_attr(g['title_tag'])}">
+<meta property="og:locale" content="en_US">"""
+    return HEAD.format(lang="en", title=g["title_tag"], css=INNER_CSS, seo=seo) + f"""<body>
+
+{site_header("en", t, home=False)}
+
+{PAGE_OPEN}
+    <header>
+      <a class="back-link" href="{path_for('en', 'landing')}">{t['back_home']}</a>
+      <h1 class="page-title">{g['title']}</h1>
+      <p class="page-meta">{g['updated']}</p>
+    </header>
+
+    <div class="highlight-card fade-in">
+      <p>{g['highlight']}</p>
+    </div>
+
+    <div class="divider"></div>
+
+{sections}
+
+  </div>
+</main>
+
+{site_footer("en", t, "landing", home=False, langs=False)}
+</body>
+</html>
+"""
+
 def render_sitemap() -> str:
     """One <url> per locale x page, each carrying the full hreflang alternate
     cluster (+ x-default) so crawlers can resolve the whole translation set
@@ -4036,6 +4146,11 @@ def render_sitemap() -> str:
     <loc>{abs_url(code, page)}</loc>
     <lastmod>{BUILD_DATE}</lastmod>
 {alternates}
+  </url>""")
+    # Only in English: no alternates.
+    urls.append(f"""  <url>
+    <loc>{SITE_URL}{CONSUMER_HEALTH_PATH}</loc>
+    <lastmod>{BUILD_DATE}</lastmod>
   </url>""")
     body = "\n".join(urls)
     return f'''<?xml version="1.0" encoding="UTF-8"?>
@@ -4423,6 +4538,7 @@ def main():
         write(out_path(code, "accessibility"), render_a11y(code, t))
         write(out_path(code, "changelog"), render_changelog(code, t))
         write(out_path(code, "legal"), render_legal(code, t))
+    write(SITE / CONSUMER_HEALTH_PATH.strip("/") / "index.html", render_consumer_health())
     write(SITE / "sitemap.xml", render_sitemap())
     write(SITE / "robots.txt", render_robots())
 
